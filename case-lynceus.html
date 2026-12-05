@@ -34,7 +34,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
+<header class="nav"><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="play.html">Play</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
 <!-- hx:hsocial --><span class="social" aria-label="Profiles"><a href="https://github.com/scottchristensen-dev" rel="me noopener">GitHub</a></span><!-- /hx:hsocial -->
 <button type="button" class="theme" data-theme-toggle aria-label="Switch light or dark">🌓</button></header>
 <main id="main">
@@ -42,8 +42,15 @@
 <section class="hero"><h1>Lynceus</h1>
 <p class="pitch">A private, browser-based code-review tool: it runs a Python or JavaScript project&#x27;s tests on the reviewer&#x27;s own device and produces a ranked, evidence-based review. No code leaves the device.</p>
 <p class="m">Built with Claude under my direction · Svelte 5, TypeScript, Vite, Python in WebAssembly (Pyodide), Web Workers</p>
-<p><a class="btn" href="https://lynceus.scottchristensen.dev/" rel="noopener">Open Lynceus ↗</a></p>
+<p><a class="btn" href="#try">Try it with a sample ↓</a> <a class="btn ghost" href="https://lynceus.scottchristensen.dev/" rel="noopener">Open Lynceus ↗</a></p>
 <p><a class="btn ghost" href="projects.html">← All projects</a></p></section>
+<!-- /block -->
+
+<!-- block:cs-try -->
+<section id="try"><h2>Try it now</h2>
+<p>Each button opens Lynceus with a small, deliberately flawed sample project already loaded: code, its tests (some failing), a short spec and a change to review. Everything runs on your device; nothing is uploaded.</p>
+<p><a class="btn" href="https://lynceus.scottchristensen.dev/?demo=python" rel="noopener">Try the Python sample ↗</a> <a class="btn" href="https://lynceus.scottchristensen.dev/?demo=javascript" rel="noopener">Try the JavaScript sample ↗</a></p>
+<p class="m">Then open <strong>Tests</strong> and press Run, and look at the <strong>Queue</strong> for the riskiest functions first. Python support downloads the first time you run Python tests.</p></section>
 <!-- /block -->
 
 <!-- block:cs-art -->

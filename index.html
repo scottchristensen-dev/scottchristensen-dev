@@ -35,7 +35,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
+<header class="nav"><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="play.html">Play</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
 <!-- hx:hsocial --><span class="social" aria-label="Profiles"><a href="https://github.com/scottchristensen-dev" rel="me noopener">GitHub</a></span><!-- /hx:hsocial -->
 <button type="button" class="theme" data-theme-toggle aria-label="Switch light or dark">🌓</button></header>
 <main id="main">
@@ -49,6 +49,18 @@
 <section><figure class="art loop"><video autoplay muted loop playsinline preload="metadata" width="960" height="540" poster="assets/img/art-hero.webp" aria-label="Illustration: a tidy home workshop at night — a small server on a shelf, a laptop and a phone on the desk, rain on the window and a redwood forest outside. Silent looping clip." data-loop><source src="assets/video/loop-hero.mp4" type="video/mp4"></video><figcaption>Illustration generated with my AI Lab (local models), with an animated camera move.</figcaption></figure></section>
 <!-- /block -->
 
+<!-- block:try -->
+<section id="try"><h2>Try my work</h2>
+<div class="grid">
+<article class="card"><img src="assets/img/play-starfall.webp" width="390" height="792" loading="lazy" alt="Starfall Tetris in play in the browser."><h3>Play the Arcade</h3>
+<p>Six of my games run right in the browser — puzzles, a rhythm dodger, a 3D marble roller and a painting toy.</p>
+<p><a class="btn" href="play.html">▶ Play now</a></p></article>
+<article class="card"><img src="assets/img/lynceus-queue.webp" width="1100" height="959" loading="lazy" alt="Lynceus ranking functions by risk."><h3>Review code with Lynceus</h3>
+<p>Open a sample project, run its tests on your own device and see the riskiest code first. Nothing is uploaded.</p>
+<p><a class="btn" href="case-lynceus.html#try">Try a sample →</a></p></article>
+</div></section>
+<!-- /block -->
+
 <!-- block:projects -->
 <section><h2>Projects</h2>
 <div class="grid">
@@ -59,12 +71,17 @@
 <details><summary>Stack and a real fix</summary>
 <p><strong>Stack:</strong> Python, JavaScript, Linux Mint, systemd, Docker, git, HashiCorp Vault, a private network, Android (Capacitor).</p>
 <p><strong>A real problem it solved:</strong> A scanner silently showed zero results during a live phone test. I traced it to a duplicated function name and confirmed 81 results after the fix.</p>
-</details><p><strong>Built on Hermes:</strong> <a href="case-iris.html">Iris</a> · <a href="case-lynceus.html">Lynceus</a> · <a href="case-epochron.html">Epochron</a> · <a href="case-atlas.html">Atlas</a> · <a href="case-omnibus.html">Omnibus</a> · <a href="case-hil-tabula-friends-edition.html">HIL + Tabula</a> · <a href="case-app-ladder.html">App Ladder</a> · <a href="case-career-command.html">Career Command</a> · <a href="case-night-shift.html">Night Shift</a></p></article>
+</details><p><strong>Built on Hermes:</strong> <a href="case-iris.html">Iris</a> · <a href="play.html">Arcade</a> · <a href="case-lynceus.html">Lynceus</a> · <a href="case-epochron.html">Epochron</a> · <a href="case-atlas.html">Atlas</a> · <a href="case-omnibus.html">Omnibus</a> · <a href="case-hil-tabula-friends-edition.html">HIL + Tabula</a> · <a href="case-app-ladder.html">App Ladder</a> · <a href="case-career-command.html">Career Command</a> · <a href="case-night-shift.html">Night Shift</a></p></article>
 <article class="card"><h3>AI Lab</h3>
 <figure><img src="assets/img/ailab-compare-poster.webp" width="960" height="675" loading="lazy" alt="AI Lab comparing three AI models on one task: time, cost, tokens, steps and checks for each."></figure>
 <p><strong>What it does:</strong> Runs one task on several AI models at once, each in an isolated sandbox, and compares time, cost and test results side by side. It also generates images and short video on local hardware, with enforced daily spending limits; sensitive projects run on local models only. Built with Claude under my direction.</p>
 <details><summary>Stack</summary><p>Python (standard library only), JavaScript, a sandbox with no network, local open models, Hermes connection.</p></details>
 <p><a class="btn ghost" href="case-ai-lab.html">How the AI Lab works →</a></p></article>
+<article class="card"><h3>Arcade</h3>
+<figure><img src="assets/img/play-bloom.webp" width="390" height="792" loading="lazy" alt="Hex Bloom from the Arcade: a honeycomb of coloured tiles."></figure>
+<p><strong>What it does:</strong> 18 phone games built in Godot through my Hermes game pipeline, each its own Android app and also a pack inside one Arcade app. A shared kit gives every game music that speeds up and layers in with difficulty, twelve world looks, goals and a daily challenge. Built with Claude under my direction.</p>
+<details><summary>Stack</summary><p>Godot 4 (GDScript), Android, WebAssembly for the browser versions, headless test scripts, automated taps on a real phone.</p></details>
+<p><a class="btn" href="play.html">▶ Play six in your browser</a></p></article>
 <article class="card"><h3>ProReady</h3>
 <figure><img src="assets/img/art-proready.webp" width="1200" height="686" loading="lazy" alt=""></figure>
 <p><strong>What it does:</strong> A study platform for certification exams: multi-subject course packs, spaced-repetition review (FSRS), an instructor review queue and encrypted content storage. Built with Claude under my direction.</p>

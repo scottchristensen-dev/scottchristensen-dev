@@ -34,13 +34,13 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
+<header class="nav"><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="play.html">Play</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
 <!-- hx:hsocial --><span class="social" aria-label="Profiles"><a href="https://github.com/scottchristensen-dev" rel="me noopener">GitHub</a></span><!-- /hx:hsocial -->
 <button type="button" class="theme" data-theme-toggle aria-label="Switch light or dark">🌓</button></header>
 <main id="main">
 <!-- block:cs-intro -->
 <section class="hero"><h1>Iris</h1>
-<p class="pitch">The mobile companion to Hermes: field capture with verified delivery to the server.</p>
+<p class="pitch">The mobile companion to Hermes: chat and voice calls with my system, and field capture with verified delivery to the server. Now on version 2.0.</p>
 <p class="m">Part of Hermes · Built with Claude under my direction · JavaScript, Capacitor, Android (Java), Python, Whisper</p>
 <p><a class="btn ghost" href="projects.html">← All projects</a></p></section>
 <!-- /block -->
@@ -51,6 +51,13 @@
 
 <!-- block:cs-diagram -->
 <section><figure><img src="assets/img/iris-diagram.webp" width="1020" height="1095" loading="lazy" alt="Diagram: the Iris phone app sends a capture over HTTPS on a private network; the server stores it and returns a SHA-256 receipt; only a matching receipt marks it saved, otherwise it is retried and flagged, never dropped."></figure></section>
+<!-- /block -->
+
+<!-- block:cs-iris2 -->
+<section><h2>Iris 2.0 (released 3 Dec 2026)</h2>
+<ul><li>Rebuilt around a clear set of tabs: Now, Iris (chat and voice calls with Hermes), Tools, Library, Drive, Apps and Setup.</li>
+<li>A share menu sends anything from the phone to Hermes, and the Apps shelf installs and updates my other apps.</li>
+<li>Before release: 40 of 40 phone test suites passed, every screen rendered in dark and light with no errors, and every setting meets the 44-pixel touch-target minimum. Each build shows its exact version and source commit in the app.</li></ul></section>
 <!-- /block -->
 
 <!-- block:cs-s1 -->
