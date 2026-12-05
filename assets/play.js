@@ -28,8 +28,8 @@
       if(!started){ var r=Math.min(window.devicePixelRatio||1,2); cv.width=Math.round(cw*r); cv.height=Math.round(h*r); } }
     var started=false;
     fit(); window.addEventListener('resize',fit);
-    var sizes={}; sizes[BASE+'.wasm']=WASM; sizes['assets/play/packs/'+id+'.pck']=g.pck;
-    var engine=new Engine({executable:BASE, mainPack:'assets/play/packs/'+id+'.pck', canvas:$('canvas'), canvasResizePolicy:0,
+    var sizes={}; sizes[BASE+'.wasm']=WASM; sizes['assets/play/packs/'+(g.file||id+'.pck')]=g.pck;
+    var engine=new Engine({executable:BASE, mainPack:'assets/play/packs/'+(g.file||id+'.pck'), canvas:$('canvas'), canvasResizePolicy:0,
       focusCanvas:true, fileSizes:sizes, args:[], experimentalVK:false, ensureCrossOriginIsolationHeaders:false,
       gdextensionLibs:[], emscriptenPoolSize:8, godotPoolSize:4, serviceWorker:''});
     var mb=function(n){ return (n/1048576).toFixed(1); };
