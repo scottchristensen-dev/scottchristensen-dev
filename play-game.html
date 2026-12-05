@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play a game — Scott Christensen</title>
+<meta name="description" content="Play one of my Arcade games in the browser. Built with Godot; the same game runs on Android.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/play.css">
+<script src="assets/site.js"></script>
+<!-- hx:head -->
+<!-- /hx:head -->
+</head>
+<body>
+<a class="skip" href="#canvas">Skip to the game</a>
+<header class="nav"><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="play.html" aria-current="page">Play</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
+<button type="button" class="theme" data-theme-toggle aria-label="Switch light or dark">🌓</button></header>
+<main id="main" class="player" data-hx-wasm>
+<div class="pl-stage" id="pl-stage">
+<div class="pl-bar"><a class="pl-back" href="play.html" aria-label="Close the game and go back to all games">✕ Games</a><strong id="pl-title"></strong></div>
+<div class="pl-game">
+<canvas id="canvas" tabindex="0">Your browser can't show this game.</canvas>
+<div class="pl-load" id="pl-load" role="status" aria-live="polite">
+<h1 id="pl-name">Loading</h1>
+<progress id="pl-prog" max="1" value="0"></progress>
+<p id="pl-msg">Getting the game ready… The first game downloads the engine once; later games start much faster.</p>
+<noscript><p>The games need JavaScript switched on.</p></noscript>
+</div>
+</div>
+</div>
+</main>
+<footer><p>© Scott Christensen · <a href="mailto:scott@scottchristensen.dev">scott@scottchristensen.dev</a></p></footer>
+<script src="assets/play/godot.js"></script>
+<script src="assets/play.js"></script>
+</body>
+</html>

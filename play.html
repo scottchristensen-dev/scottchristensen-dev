@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play — Arcade games — Scott Christensen</title>
+<meta name="description" content="Play six games from my Arcade in the browser: Starfall Tetris, Hex Bloom, Hex Dodge, Tessera, Marble Roll and Art Toy. Built with Godot; the same games run on Android.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/play.css">
+<script src="assets/site.js"></script>
+<!-- hx:head -->
+<!-- /hx:head -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="play.html" aria-current="page">Play</a><a href="about.html">About / Résumé</a><a href="contact.html">Contact</a></nav>
+<button type="button" class="theme" data-theme-toggle aria-label="Switch light or dark">🌓</button></header>
+<main id="main">
+<!-- block:play-intro -->
+<section class="hero"><h1>Play</h1>
+<p class="pitch">Six games from my Arcade, running in your browser. Tap or click to play; ✕ brings you back.</p>
+<div class="note"><p><strong>First game:</strong> a one-time engine download of up to about 40 MB; each game after that adds under 2.5 MB. Motion modes and your own music need the Android app.</p></div></section>
+<!-- /block -->
+
+<!-- block:play-games -->
+<section><h2>Pick a game</h2>
+<div class="games">
+<article class="game"><img src="assets/img/play-starfall.webp" width="390" height="792" loading="lazy" class="no-zoom" alt="Starfall Tetris in play: a falling purple piece, the next-piece column and on-screen controls."><h3>Starfall Tetris</h3><p>Falling blocks across four strange skies; eight modes, including a versus bot.</p><ul class="badges"><li>Puzzle</li><li>Touch · mouse</li></ul><a class="btn" href="play-game.html?g=starfall" aria-label="Play Starfall Tetris">▶ Play</a></article>
+<article class="game"><img src="assets/img/play-bloom.webp" width="390" height="792" loading="lazy" class="no-zoom" alt="Hex Bloom: a honeycomb of coloured hexagon tiles with turn buttons below."><h3>Hex Bloom</h3><p>Turn three tiles, match colours, grow a bloom. Five modes.</p><ul class="badges"><li>Puzzle</li><li>Touch · mouse</li></ul><a class="btn" href="play-game.html?g=bloom" aria-label="Play Hex Bloom">▶ Play</a></article>
+<article class="game"><img src="assets/img/play-hex.webp" width="390" height="792" loading="lazy" class="no-zoom" alt="Hex Dodge title screen over spinning hexagon walls: Endless, Stages, Zen and Daily."><h3>Hex Dodge</h3><p>Spin through the gaps; the walls land on the beat.</p><ul class="badges"><li>Reflex</li><li>Touch · mouse</li></ul><a class="btn" href="play-game.html?g=hex" aria-label="Play Hex Dodge">▶ Play</a></article>
+<article class="game"><img src="assets/img/play-tessera.webp" width="390" height="792" loading="lazy" class="no-zoom" alt="Tessera: an empty stone board with three mosaic pieces waiting below."><h3>Tessera</h3><p>Fill a row or column to clear it; includes a 40-board adventure.</p><ul class="badges"><li>Puzzle</li><li>Drag</li></ul><a class="btn" href="play-game.html?g=tessera" aria-label="Play Tessera">▶ Play</a></article>
+<article class="game"><img src="assets/img/play-marble.webp" width="390" height="792" loading="lazy" class="no-zoom" alt="Marble Roll: a pink marble on a pastel track in the sky, with a jump button."><h3>Marble Roll</h3><p>Roll, jump and boost on the beat across 12 tracks.</p><ul class="badges"><li>3D</li><li>Drag · jump</li></ul><a class="btn" href="play-game.html?g=marble" aria-label="Play Marble Roll">▶ Play</a></article>
+<article class="game"><img src="assets/img/play-art.webp" width="390" height="792" loading="lazy" class="no-zoom" alt="Art Toy: a swarm of glowing particles painting soft colour trails."><h3>Art Toy</h3><p>No score: lead a swarm that paints, and the ink plays notes.</p><ul class="badges"><li>Creative</li><li>Drag</li></ul><a class="btn" href="play-game.html?g=art" aria-label="Play Art Toy">▶ Play</a></article>
+</div></section>
+<!-- /block -->
+
+<!-- block:play-how -->
+<section><h2>How the Arcade is built</h2>
+<ul><li><strong>18 games</strong> made in Godot by Claude under my direction, through the game pipeline in my Hermes system. Each one ships as its own Android app and as a pack inside a single Arcade app.</li>
+<li><strong>A shared kit</strong> gives every game the same settings, pause and title screens, goals, a daily challenge and a player profile, so a new game only writes its own rules.</li>
+<li><strong>Music that follows play:</strong> songs are built in layers; as a game gets harder, layers fade in and the tempo rises on the bar line. Players can swap in their own track and keep the same effect.</li>
+<li><strong>Twelve world looks</strong> (sci-fi, Western, Japanese, West African, Nordic and more), each with its own colours, pattern, scale and instruments.</li>
+<li><strong>Tested before release:</strong> scripted checks run every game headless, then automated taps on a real Android phone walk the menus and modes.</li>
+<li><strong>In the browser:</strong> the same game projects, exported for the web. All six share one engine file, so only the first game is a large download. They run under this site's strict security policy; no outside servers or trackers.</li></ul></section>
+<!-- /block -->
+
+<!-- block:play-lynceus -->
+<section><h2>More to try</h2>
+<p><a href="case-lynceus.html#try">Lynceus</a>: review a sample project's code in your browser, with one tap.</p></section>
+<!-- /block -->
+</main>
+<footer><p>© Scott Christensen · <a href="mailto:scott@scottchristensen.dev">scott@scottchristensen.dev</a></p></footer>
+</body>
+</html>
