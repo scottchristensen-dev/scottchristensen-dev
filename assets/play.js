@@ -2,12 +2,12 @@
    Nothing downloads until a game page is opened. ?g=<id> picks the game; unknown ids go back to the list. */
 (function(){
   var GAMES={
-    starfall:{name:'Starfall Tetris',pck:2254712,file:'starfall-1944fad5.pck'},
-    bloom:{name:'Hex Bloom',pck:157164,file:'bloom-77d8a498.pck'},
-    hex:{name:'Hex Dodge',pck:139708,file:'hex-08cc298c.pck'},
-    tessera:{name:'Tessera',pck:155752,file:'tessera-de887d44.pck'},
-    marble:{name:'Marble Roll',pck:182860,file:'marble-b8d90064.pck'},
-    art:{name:'Art Toy',pck:212516,file:'art-78acb937.pck'}
+    starfall:{name:'Starfall Tetris',pck:2254712,file:'starfall-cb3130dc.pck'},
+    bloom:{name:'Hex Bloom',pck:157164,file:'bloom-8aa80d82.pck'},
+    hex:{name:'Hex Dodge',pck:139708,file:'hex-062ccf3d.pck'},
+    tessera:{name:'Tessera',pck:155752,file:'tessera-a81c477f.pck'},
+    marble:{name:'Marble Roll',pck:182860,file:'marble-e9193542.pck'},
+    art:{name:'Art Toy',pck:227688,file:'art-0b99c230.pck'}
   };
   var WASM=39514754, BASE='assets/play/godot';
   function $(id){ return document.getElementById(id); }
