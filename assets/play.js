@@ -52,6 +52,17 @@
   function q(){ return new URLSearchParams(location.search); }
   function pack(id,g){ return 'assets/play/packs/'+(g.file||id+'.pck'); }
 
+  /* What to tell a visitor whose browser has WebGL off — named for the browser they are actually in. */
+  function glHelp(){
+    var u=navigator.userAgent, phone=/Android|iPhone|iPad/.test(u);
+    if(/Edg\//.test(u)) return 'In Edge: Settings → System and performance → turn on "Use graphics acceleration when available", then restart Edge.';
+    if(/Firefox\//.test(u)) return 'In Firefox: Settings → General → Performance → untick "Use recommended performance settings" and tick "Use hardware acceleration when available", then restart Firefox. Also check about:config → webgl.disabled is false.';
+    if(/Chrome\//.test(u)&&!phone) return 'In Chrome: Settings → System → turn on "Use graphics acceleration when available", then Relaunch. If it is already on, open chrome://gpu: "WebGL: Disabled" there means this computer\'s graphics driver is blocked.';
+    if(/Safari\//.test(u)&&!/Chrome\//.test(u)) return 'In Safari: Settings → Advanced → turn on "Show features for web developers", then Feature Flags → make sure WebGL is on.';
+    return 'Turn on hardware or graphics acceleration in this browser\'s settings, then restart it.';
+  }
+  function hasGL(){ try{ var c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); }catch(e){ return false; } }
+
   /* ---------- the game page (play-game.html) ---------- */
   function player(){
     var stage=$('pl-stage'); if(!stage) return;
@@ -65,7 +76,7 @@
     function fail(t){ msg.textContent=t; bar.hidden=true; load.classList.add('err');
       try{ parent.postMessage({arcade:'failed',id:id},location.origin); }catch(e){} }
     if(typeof Engine==='undefined'){ fail('The game engine did not load. Check your connection and reload.'); return; }
-    if(!Engine.isWebGLAvailable()){ fail('This browser has 3D graphics (WebGL) switched off, so the game cannot run here. Try Chrome, Edge, Firefox or Safari.'); return; }
+    if(!Engine.isWebGLAvailable()){ fail('3D graphics (WebGL) are switched off in this browser, so the game cannot start. '+glHelp()+' The games also run on any recent phone.'); return; }
     var cv=$('canvas'), box=cv.parentNode, started=false;
     function fit(){ // portrait games: the whole space on a phone, a 9:16 column on a wide screen
       var w=box.clientWidth, h=box.clientHeight, cw=Math.floor(Math.min(w, h*9/16));
@@ -90,6 +101,7 @@
     var grid=$('ar-grid'); if(!grid) return;
     var chips=$('ar-chips'), ov=$('ar-player'), frame=$('ar-frame'), title=$('ar-title'), hint=$('ar-hint');
     var cur='', filter='all', scrollY=0;
+    var warn=$('ar-nogl'); if(warn&&!hasGL()){ warn.querySelector('[data-help]').textContent=glHelp(); warn.hidden=false; }
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function card(id){
       var g=GAMES[id], i=INFO[id]||{};

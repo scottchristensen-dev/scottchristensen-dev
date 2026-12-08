@@ -55,3 +55,5 @@ body.ar-open{overflow:hidden}
 html.embed .nav,html.embed footer,html.embed .skip{display:none}
 html.embed .pl-stage{inset:0}
 html.embed body{margin:0;background:#0d1520}
+
+.note.warn{border-color:#b89a5a}.note.warn[hidden]{display:none}
