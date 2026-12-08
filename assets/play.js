@@ -1,5 +1,7 @@
-/* Play page player (2026-12-04). One shared Godot engine (assets/play/godot.*) + one small pack per game.
-   Nothing downloads until a game page is opened. ?g=<id> picks the game; unknown ids go back to the list. */
+/* Arcade (2026-12-08). One page: the game list, and a player that opens over it (an iframe of play-game.html?embed=1)
+   so ✕ brings you straight back to the list — no reload, scroll kept. One shared Godot engine (assets/play/godot.*,
+   downloaded once and then cached) + one small pack per game. Nothing downloads until a game is opened.
+   play_sync (Website Studio) rewrites GAMES entries (name, pck, file) when the Arcade ships a new pack — keep that shape. */
 (function(){
   var GAMES={
     starfall:{name:'Starfall Tetris',pck:2254712,file:'starfall-aaa906b5.pck'},
@@ -8,37 +10,131 @@
     tessera:{name:'Tessera',pck:162792,file:'tessera-b4f56704.pck'},
     marble:{name:'Marble Roll',pck:182860,file:'marble-e54b9b92.pck'},
     art:{name:'Art Toy',pck:234232,file:'art-6359065f.pck'}
+,
+    arena:{name:'Arena Shooter',pck:179832,file:'arena-935dfee5.pck'},
+    arrows:{name:'Arrow Escape',pck:150324,file:'arrows-4a574bf5.pck'},
+    decant:{name:'Decant',pck:144596,file:'decant-efd04eef.pck'},
+    facet:{name:'Facet',pck:159388,file:'facet-0360d50c.pck'},
+    hold:{name:'Holdfast',pck:154368,file:'hold-6d03aa20.pck'},
+    kick:{name:'Kickoff',pck:161312,file:'kick-c19c3c51.pck'},
+    stride:{name:'Longstride',pck:150372,file:'stride-94e22675.pck'},
+    mill:{name:'Millstead',pck:149308,file:'mill-8c6be918.pck'},
+    pidi:{name:'Pidima',pck:167204,file:'pidi-904cda32.pck'},
+    race:{name:'Driftline',pck:170924,file:'race-7fee84df.pck'},
+    triad:{name:'Triad',pck:153884,file:'triad-29045e3a.pck'},
+    twofold:{name:'Twofold',pck:154728,file:'twofold-884984b0.pck'}
   };
+  /* Card text, tags and order. Tags: puzzle · action · 3d · build · creative. */
+  var INFO={
+    starfall:{tag:'puzzle',line:'Falling blocks across four strange skies; eight modes, including a versus bot.',how:'Touch · mouse'},
+    bloom:{tag:'puzzle',line:'Turn three tiles, match colours, grow a bloom. Five modes.',how:'Touch · mouse'},
+    hex:{tag:'action',line:'Spin through the gaps; the walls land on the beat.',how:'Touch · mouse'},
+    tessera:{tag:'puzzle',line:'Fill a row or column to clear it; includes a 40-board adventure.',how:'Drag'},
+    marble:{tag:'3d',line:'Roll, jump and boost on the beat across 12 tracks.',how:'Drag · jump'},
+    art:{tag:'creative',line:'No score: lead a swarm that paints, and the ink plays notes.',how:'Drag'},
+    twofold:{tag:'puzzle',line:'Drag two the same together; they grow into one. 12 levels, 14 world looks.',how:'Drag'},
+    triad:{tag:'puzzle',line:'Tap tiles into the tray; three alike clear. Keep the tray from filling.',how:'Tap'},
+    facet:{tag:'puzzle',line:'Swap gems, line up three or more, chain the cascades.',how:'Swap'},
+    decant:{tag:'puzzle',line:'Pour the colours until each tube holds one. Calm, with a timer if you want it.',how:'Tap'},
+    arrows:{tag:'puzzle',line:'Tap an arrow; if its way is clear, it flies out. Empty the board.',how:'Tap'},
+    pidi:{tag:'action',line:'Run, jump, reach the flag. My own run-and-jump engine.',how:'Touch · keys'},
+    stride:{tag:'action',line:'Endless lane runner: swipe to switch, up to jump, down to slide.',how:'Swipe · keys'},
+    kick:{tag:'action',line:'One tap to shoot; read the keeper. Penalty rounds that get sharper.',how:'Tap'},
+    arena:{tag:'3d',line:'First-person waves that land on the beat; three arenas.',how:'Drag to look · tap to fire · WASD'},
+    race:{tag:'3d',line:'Driftline: anti-grav racing. Hold a turn to drift, let go to boost.',how:'Touch · keys'},
+    hold:{tag:'build',line:'Holdfast: build towers on the path and hold the gate through the waves.',how:'Tap'},
+    mill:{tag:'build',line:'Millstead: grow a town from one lemon stand. A quiet tycoon.',how:'Tap'}
+  };
+  var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art'];
+  var TAGS={all:'All',puzzle:'Puzzle',action:'Action','3d':'3D',build:'Build',creative:'Creative'};
   var WASM=39514754, BASE='assets/play/godot';
   function $(id){ return document.getElementById(id); }
-  function init(){
+  function q(){ return new URLSearchParams(location.search); }
+  function pack(id,g){ return 'assets/play/packs/'+(g.file||id+'.pck'); }
+
+  /* ---------- the game page (play-game.html) ---------- */
+  function player(){
     var stage=$('pl-stage'); if(!stage) return;
-    var id=new URLSearchParams(location.search).get('g')||'', g=GAMES[id];
-    if(!g){ location.replace('play.html'); return; }
-    document.title=g.name+' — Play — Scott Christensen';
-    $('pl-name').textContent=g.name; $('pl-title').textContent=g.name;
+    var id=q().get('g')||'', g=GAMES[id], embed=q().get('embed')==='1';
+    if(!embed){ location.replace('play.html'+(g?'#g='+id:'')); return; }   // old links open inside the Arcade
+    document.documentElement.classList.add('embed');
+    document.title=(g?g.name:'Game')+' — Play — Scott Christensen';
+    if(!g){ fail('That game is not on the site.'); return; }
+    $('pl-name').textContent=g.name;
     var msg=$('pl-msg'), bar=$('pl-prog'), load=$('pl-load');
     function fail(t){ msg.textContent=t; bar.hidden=true; load.classList.add('err'); }
     if(typeof Engine==='undefined'){ fail('The game engine did not load. Check your connection and reload.'); return; }
     if(!Engine.isWebGLAvailable()){ fail('This browser has 3D graphics (WebGL) switched off, so the game cannot run here. Try Chrome, Edge, Firefox or Safari.'); return; }
-    var cv=$('canvas'), box=cv.parentNode;
-    function fit(){ // portrait games: use the whole space on a phone, a 9:16 column on a wide screen
+    var cv=$('canvas'), box=cv.parentNode, started=false;
+    function fit(){ // portrait games: the whole space on a phone, a 9:16 column on a wide screen
       var w=box.clientWidth, h=box.clientHeight, cw=Math.floor(Math.min(w, h*9/16));
       cv.style.width=cw+'px'; cv.style.height=h+'px';
       if(!started){ var r=Math.min(window.devicePixelRatio||1,2); cv.width=Math.round(cw*r); cv.height=Math.round(h*r); } }
-    var started=false;
     fit(); window.addEventListener('resize',fit);
-    var sizes={}; sizes[BASE+'.wasm']=WASM; sizes['assets/play/packs/'+(g.file||id+'.pck')]=g.pck;
-    var engine=new Engine({executable:BASE, mainPack:'assets/play/packs/'+(g.file||id+'.pck'), canvas:$('canvas'), canvasResizePolicy:0,
+    var sizes={}; sizes[BASE+'.wasm']=WASM; sizes[pack(id,g)]=g.pck;
+    var engine=new Engine({executable:BASE, mainPack:pack(id,g), canvas:cv, canvasResizePolicy:0,
       focusCanvas:true, fileSizes:sizes, args:[], experimentalVK:false, ensureCrossOriginIsolationHeaders:false,
       gdextensionLibs:[], emscriptenPoolSize:8, godotPoolSize:4, serviceWorker:''});
     var mb=function(n){ return (n/1048576).toFixed(1); };
     engine.startGame({onProgress:function(cur,total){
       if(total>0){ bar.value=cur/total; msg.textContent='Loading '+g.name+' — '+mb(cur)+' of '+mb(total)+' MB'; }
       else msg.textContent='Loading '+g.name+'…';
-    }}).then(function(){ started=true; load.hidden=true; stage.classList.add('on'); }, function(e){
-      fail('The game could not start: '+((e&&e.message)||e)+'. Reload to try again.');
-    });
+    }}).then(function(){ started=true; load.hidden=true; stage.classList.add('on'); cv.focus();
+      try{ parent.postMessage({arcade:'started',id:id},location.origin); }catch(e){}
+    }, function(e){ fail('The game could not start: '+((e&&e.message)||e)+'. Tap ✕ and try again.'); });
   }
+
+  /* ---------- the Arcade page (play.html) ---------- */
+  function arcade(){
+    var grid=$('ar-grid'); if(!grid) return;
+    var chips=$('ar-chips'), ov=$('ar-player'), frame=$('ar-frame'), title=$('ar-title'), hint=$('ar-hint');
+    var cur='', filter='all', scrollY=0;
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function card(id){
+      var g=GAMES[id], i=INFO[id]||{};
+      return '<article class="game" data-tag="'+(i.tag||'')+'" data-id="'+id+'">'+
+        '<img src="assets/img/play-'+id+'.webp" width="390" height="792" loading="lazy" class="no-zoom" alt="'+esc(g.name)+' in play">'+
+        '<h3>'+esc(g.name)+'</h3><p>'+esc(i.line||'')+'</p>'+
+        '<ul class="badges"><li>'+esc(TAGS[i.tag]||'')+'</li><li>'+esc(i.how||'')+'</li></ul>'+
+        '<button type="button" class="btn" data-play="'+id+'" aria-label="Play '+esc(g.name)+'">▶ Play</button></article>';
+    }
+    var ids=ORDER.filter(function(k){ return GAMES[k]; }).concat(Object.keys(GAMES).filter(function(k){ return ORDER.indexOf(k)<0; }));
+    grid.innerHTML=ids.map(card).join('');
+    var count=$('ar-count'); if(count) count.textContent=ids.length;
+    if(chips){
+      chips.innerHTML=Object.keys(TAGS).map(function(t){ return '<button type="button" data-tag="'+t+'" aria-pressed="'+(t==='all')+'">'+TAGS[t]+'</button>'; }).join('');
+      chips.addEventListener('click',function(e){ var b=e.target.closest('[data-tag]'); if(!b) return; filter=b.dataset.tag;
+        Array.prototype.forEach.call(chips.children,function(c){ c.setAttribute('aria-pressed',c===b); });
+        Array.prototype.forEach.call(grid.children,function(c){ c.hidden=filter!=='all'&&c.dataset.tag!==filter; }); });
+    }
+    function visible(){ return ids.filter(function(k){ return filter==='all'||(INFO[k]||{}).tag===filter; }); }
+    function open(id,push){
+      var g=GAMES[id]; if(!g) return;
+      if(cur===''){ scrollY=window.scrollY; }
+      cur=id; title.textContent=g.name; hint.textContent='Loading…';
+      frame.src='play-game.html?g='+encodeURIComponent(id)+'&embed=1';
+      ov.hidden=false; document.body.classList.add('ar-open'); $('ar-close').focus();
+      if(push!==false){ try{ history.pushState({g:id},'','#g='+id); }catch(e){} }
+    }
+    function close(pop){
+      if(cur===''){ return; }
+      frame.src='about:blank'; ov.hidden=true; document.body.classList.remove('ar-open');
+      var was=cur; cur='';
+      window.scrollTo(0,scrollY);
+      var c=grid.querySelector('[data-play="'+was+'"]'); if(c) c.focus({preventScroll:true});
+      if(!pop){ try{ history.pushState({},'',location.pathname); }catch(e){} }
+    }
+    function step(d){ var v=visible(), i=v.indexOf(cur); if(v.length<2) return; open(v[(i+d+v.length)%v.length]); }
+    grid.addEventListener('click',function(e){ var b=e.target.closest('[data-play]'); if(b) open(b.dataset.play); });
+    $('ar-close').addEventListener('click',function(){ close(false); });
+    $('ar-next').addEventListener('click',function(){ step(1); });
+    $('ar-prev').addEventListener('click',function(){ step(-1); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) close(false); });
+    window.addEventListener('popstate',function(){ var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false); else close(true); });
+    window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data||e.data.arcade!=='started') return;
+      hint.textContent='Running · ✕ brings you back'; });
+    var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false);
+  }
+  function init(){ player(); arcade(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
