@@ -4,25 +4,25 @@
    play_sync (Website Studio) rewrites GAMES entries (name, pck, file) when the Arcade ships a new pack — keep that shape. */
 (function(){
   var GAMES={
-    starfall:{name:'Starfall Tetris',pck:2281272,file:'starfall-8d1a70de.pck'},
-    bloom:{name:'Hex Bloom',pck:190572,file:'bloom-22c41149.pck'},
-    hex:{name:'Hex Dodge',pck:166876,file:'hex-00bb291a.pck'},
-    tessera:{name:'Tessera',pck:180008,file:'tessera-ce1c61ba.pck'},
-    marble:{name:'Marble Roll',pck:216796,file:'marble-54695af6.pck'},
-    art:{name:'Art Toy',pck:270452,file:'art-889c03eb.pck'}
+    starfall:{name:'Starfall Tetris',pck:2281864,file:'starfall-365eeb7f.pck'},
+    bloom:{name:'Hex Bloom',pck:191164,file:'bloom-dd9452e4.pck'},
+    hex:{name:'Hex Dodge',pck:167468,file:'hex-419f8faa.pck'},
+    tessera:{name:'Tessera',pck:194664,file:'tessera-a2f425ce.pck'},
+    marble:{name:'Marble Roll',pck:217388,file:'marble-7236ba5b.pck'},
+    art:{name:'Art Toy',pck:271044,file:'art-0f6e4418.pck'}
 ,
-    arena:{name:'Arena Shooter',pck:194760,file:'arena-47a3ec76.pck'},
-    arrows:{name:'Arrow Escape',pck:167540,file:'arrows-65f97a7d.pck'},
-    decant:{name:'Decant',pck:168820,file:'decant-0746139d.pck'},
-    facet:{name:'Facet',pck:183596,file:'facet-3fe5d7ea.pck'},
-    hold:{name:'Holdfast',pck:178016,file:'hold-b76a67d8.pck'},
-    kick:{name:'Kickoff',pck:178528,file:'kick-4156c91f.pck'},
-    stride:{name:'Longstride',pck:174020,file:'stride-1f6c8535.pck'},
-    mill:{name:'Millstead',pck:172956,file:'mill-26a296d8.pck'},
-    pidi:{name:'Pidima',pck:232372,file:'pidi-1069362d.pck'},
-    race:{name:'Driftline',pck:189900,file:'race-1467e83e.pck'},
-    triad:{name:'Triad',pck:171084,file:'triad-ba0ba8af.pck'},
-    twofold:{name:'Twofold',pck:171944,file:'twofold-9890c513.pck'}
+    arena:{name:'Arena Shooter',pck:195352,file:'arena-6d96773c.pck'},
+    arrows:{name:'Arrow Escape',pck:180004,file:'arrows-bb5e76d7.pck'},
+    decant:{name:'Decant',pck:169412,file:'decant-1b6ef6af.pck'},
+    facet:{name:'Facet',pck:184188,file:'facet-c4cb5b50.pck'},
+    hold:{name:'Holdfast',pck:178608,file:'hold-ec36c9b2.pck'},
+    kick:{name:'Kickoff',pck:179120,file:'kick-76a8dc75.pck'},
+    stride:{name:'Longstride',pck:174612,file:'stride-0d642971.pck'},
+    mill:{name:'Millstead',pck:173548,file:'mill-922404a6.pck'},
+    pidi:{name:'Pidima',pck:271220,file:'pidi-c5eb2d74.pck'},
+    race:{name:'Driftline',pck:190492,file:'race-044e9e91.pck'},
+    triad:{name:'Triad',pck:171676,file:'triad-0a5a8434.pck'},
+    twofold:{name:'Twofold',pck:185736,file:'twofold-e7881dfd.pck'}
   };
   /* Card text, tags and order. Tags: puzzle · action · 3d · build · creative. */
   var INFO={
