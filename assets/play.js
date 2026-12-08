@@ -62,7 +62,8 @@
     if(!g){ fail('That game is not on the site.'); return; }
     $('pl-name').textContent=g.name;
     var msg=$('pl-msg'), bar=$('pl-prog'), load=$('pl-load');
-    function fail(t){ msg.textContent=t; bar.hidden=true; load.classList.add('err'); }
+    function fail(t){ msg.textContent=t; bar.hidden=true; load.classList.add('err');
+      try{ parent.postMessage({arcade:'failed',id:id},location.origin); }catch(e){} }
     if(typeof Engine==='undefined'){ fail('The game engine did not load. Check your connection and reload.'); return; }
     if(!Engine.isWebGLAvailable()){ fail('This browser has 3D graphics (WebGL) switched off, so the game cannot run here. Try Chrome, Edge, Firefox or Safari.'); return; }
     var cv=$('canvas'), box=cv.parentNode, started=false;
@@ -131,8 +132,8 @@
     $('ar-prev').addEventListener('click',function(){ step(-1); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) close(false); });
     window.addEventListener('popstate',function(){ var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false); else close(true); });
-    window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data||e.data.arcade!=='started') return;
-      hint.textContent='Running · ✕ brings you back'; });
+    window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data||!e.data.arcade) return;
+      hint.textContent=e.data.arcade==='started'?'Running · ✕ brings you back':'Could not start · ✕ or ▸ for another game'; });
     var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false);
   }
   function init(){ player(); arcade(); }
