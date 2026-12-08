@@ -55,3 +55,5 @@ dialog.zoom-view .zoom-x{position:fixed;top:12px;right:12px;min-width:48px;min-h
 .loop{position:relative}.loop video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.loop .lp{position:absolute;right:.6rem;top:.6rem;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #e8dfc880;background:#0d1520d9;color:#e8dfc8;font-size:1.1rem;cursor:pointer}.loop .lp:focus-visible{outline:3px solid #c9a646;outline-offset:2px}
 /* 2026-12-04: Play joined the menu — tighter gaps so it fits on phones */
 @media (max-width:40rem){.nav nav{gap:.1rem .75rem}.nav{padding:.3rem .7rem}.nav a{font-size:.9rem}}
+/* 2026-12-08: clips on cards (Arcade reel, Watch strip on Projects) */
+.card figure.loop{margin:0 0 .5rem}.card figure.loop video{max-height:14rem;object-fit:cover;object-position:top;background:#0d1520}
