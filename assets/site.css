@@ -57,3 +57,13 @@ dialog.zoom-view .zoom-x{position:fixed;top:12px;right:12px;min-width:48px;min-h
 @media (max-width:40rem){.nav nav{gap:.1rem .75rem}.nav{padding:.3rem .7rem}.nav a{font-size:.9rem}}
 /* 2026-12-08: clips on cards (Arcade reel, Watch strip on Projects) */
 .card figure.loop{margin:0 0 .5rem}.card figure.loop video{max-height:14rem;object-fit:cover;object-position:top;background:#0d1520}
+
+/* 2026-12-09: gameplay clip gallery + phone screenshot rows */
+.clips{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+.clip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.7rem}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#0d1520;border:1px solid var(--line)}
+.clip h3{margin:.5rem 0 .2rem;font-size:1.05rem}.clip p{margin:.2rem 0;color:var(--muted);font-size:.95rem}.clip .btn{margin-top:.3rem}
+.phones{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));align-items:start}
+.phones.one{grid-template-columns:minmax(12rem,22rem)}
+.phones img{border:1px solid var(--line)}
+@media (max-width:40rem){.clips{grid-template-columns:1fr}.phones{grid-template-columns:1fr 1fr}.phones.one{grid-template-columns:1fr}}
