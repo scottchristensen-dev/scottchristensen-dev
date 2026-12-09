@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kairos — case study</title>
-<meta name="description" content="[EDIT] One sentence: what Kairos is and the result.">
+<title>Kairos — Scott Christensen</title>
+<meta name="description" content="Kairos: the priority job queue on Scott Christensen&#x27;s Hermes server — shadow mode first, a heat guard that pauses heavy jobs, and lanes for builds, renders and tests.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
@@ -40,28 +40,24 @@
 <main id="main">
 <!-- block:cs-intro -->
 <section class="hero"><h1>Kairos</h1>
-<p class="pitch">[EDIT] One line: what it is and who it is for.</p>
+<p class="pitch">A job queue for my server: work from the studios, the AI Lab, overnight builds and test machines runs by priority instead of all at once.</p>
+<p class="m">Part of Hermes · Built with Claude under my direction · Python, systemd</p>
 <p><a class="btn ghost" href="projects.html">← All projects</a></p></section>
 <!-- /block -->
 
-<!-- block:cs-problem -->
-<section><h2>The problem</h2>
-<p>[EDIT] What was going wrong, and for whom.</p></section>
+<!-- block:cs-s1 -->
+<section><h2>Why</h2>
+<p>One machine runs builds, picture and video renders, tests on emulated phones and overnight jobs. Started together they slow each other down or overheat the graphics card.</p></section>
 <!-- /block -->
 
-<!-- block:cs-built -->
-<section><h2>What I built</h2>
-<p>[EDIT] What you made and how it works.</p></section>
+<!-- block:cs-s2 -->
+<section><h2>How it works</h2>
+<ul><li>Every heavy job asks Kairos for a turn; jobs wait in lanes by priority.</li><li>A heat guard holds new heavy jobs when the card reaches 92 °C and lets them go after three minutes of cooling.</li><li>Built in shadow mode first: for a week it only logged what it would have decided, so I could check its choices before switching it on.</li></ul></section>
 <!-- /block -->
 
-<!-- block:cs-stack -->
-<section><h2>Stack</h2>
-<ul class="tags"><li>[EDIT]</li><li>[EDIT]</li><li>[EDIT]</li></ul></section>
-<!-- /block -->
-
-<!-- block:cs-result -->
-<section><h2>The result</h2>
-<p>[EDIT] What changed because of it.</p></section>
+<!-- block:cs-s3 -->
+<section><h2>Status</h2>
+<p>Heat guard armed; the full broker switch-over is being finished.</p></section>
 <!-- /block -->
 </main>
 <footer><p>© Scott Christensen · <a href="mailto:scott@scottchristensen.dev">scott@scottchristensen.dev</a></p><!-- hx:fsocial --><p><span class="social" aria-label="Profiles"><a href="https://github.com/scottchristensen-dev" rel="me noopener">GitHub</a></span></p><!-- /hx:fsocial -->
