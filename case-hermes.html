@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hermes — case study</title>
-<meta name="description" content="[EDIT] One sentence: what Hermes is and the result.">
+<title>Hermes — Scott Christensen</title>
+<meta name="description" content="Hermes: Scott Christensen&#x27;s self-hosted platform — 57 studios in seven groups, a priority job queue, unattended overnight builds, a phone companion and strict guard rails, on his own Linux server.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
@@ -40,28 +40,33 @@
 <main id="main">
 <!-- block:cs-intro -->
 <section class="hero"><h1>Hermes</h1>
-<p class="pitch">[EDIT] One line: what it is and who it is for.</p>
+<p class="pitch">My self-hosted software platform: one dashboard of studios for media, apps, websites, games and study, a job queue, overnight builds and a phone companion — all on my own Linux server.</p>
+<p class="m">Built with Claude under my direction · Python, JavaScript, systemd, Docker, HashiCorp Vault · Linux Mint</p>
 <p><a class="btn ghost" href="projects.html">← All projects</a></p></section>
 <!-- /block -->
 
-<!-- block:cs-problem -->
-<section><h2>The problem</h2>
-<p>[EDIT] What was going wrong, and for whom.</p></section>
+<!-- block:cs-media -->
+<section><figure><img src="assets/img/app-hermes-programs.webp" width="960" height="490" loading="lazy" alt="The Hermes dashboard: Programs grouped as Media, Computer apps, Websites &amp; business, Games, Study, Me, Run Hermes."><figcaption>The Hermes dashboard (December 2026): each group opens its studios. Status dots show which ones need a look.</figcaption></figure></section>
 <!-- /block -->
 
-<!-- block:cs-built -->
-<section><h2>What I built</h2>
-<p>[EDIT] What you made and how it works.</p></section>
+<!-- block:cs-s1 -->
+<section><h2>What it is</h2>
+<ul><li>One front door: 57 studios in seven groups — Media, Computer apps, Websites &amp; business, Games, Study, Me and Run Hermes — plus a guided Foundation page for the server itself.</li><li>Studios build real things: Android, Linux and Windows apps, websites (this one is built and published from Hermes&#x27; Website Studio), Godot games, documents and media.</li><li>Iris, the phone companion, captures notes, voice and files in the field and syncs them back.</li><li>The AI Lab is the workshop beside it: several AI models on one task, compared side by side.</li></ul></section>
 <!-- /block -->
 
-<!-- block:cs-stack -->
-<section><h2>Stack</h2>
-<ul class="tags"><li>[EDIT]</li><li>[EDIT]</li><li>[EDIT]</li></ul></section>
+<!-- block:cs-s2 -->
+<section><h2>How work flows</h2>
+<ul><li>I describe what I want in plain words; Claude does the building under my direction, one small module at a time.</li><li>Every stage ends with a written handoff naming what was done, what is unverified and the next step — the next session starts from it.</li><li>Kairos, the job queue, runs heavy work by priority so builds, renders and tests don&#x27;t fight over the machine.</li><li>Night Shift resumes queued modules overnight and leaves a morning report for review.</li></ul></section>
 <!-- /block -->
 
-<!-- block:cs-result -->
-<section><h2>The result</h2>
-<p>[EDIT] What changed because of it.</p></section>
+<!-- block:cs-s3 -->
+<section><h2>Guard rails</h2>
+<ul><li>Credentials live in HashiCorp Vault — never in plain text.</li><li>Anything that can&#x27;t be undone (deleting, publishing, arming an automation) waits for my tap.</li><li>New automations run in shadow mode first: they log what they would do until I switch them on.</li><li>Phone screens get a touch test on an emulated phone before they count as done; each work session runs in its own git worktree.</li></ul></section>
+<!-- /block -->
+
+<!-- block:cs-s4 -->
+<section><h2>Built on Hermes</h2>
+<p><a href="case-iris.html">Iris</a> · <a href="case-arcade.html">Arcade</a> · <a href="case-ai-lab.html">AI Lab</a> · <a href="case-lynceus.html">Lynceus</a> · <a href="case-epochron.html">Epochron</a> · <a href="case-atlas.html">Atlas</a> · <a href="case-night-shift.html">Night Shift</a> · <a href="case-kairos.html">Kairos</a> · <a href="case-agora.html">Agora</a> · <a href="case-barad-dur.html">Barad-dûr</a></p></section>
 <!-- /block -->
 </main>
 <footer><p>© Scott Christensen · <a href="mailto:scott@scottchristensen.dev">scott@scottchristensen.dev</a></p><!-- hx:fsocial --><p><span class="social" aria-label="Profiles"><a href="https://github.com/scottchristensen-dev" rel="me noopener">GitHub</a></span></p><!-- /hx:fsocial -->
