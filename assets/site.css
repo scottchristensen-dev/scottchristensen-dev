@@ -67,3 +67,12 @@ dialog.zoom-view .zoom-x{position:fixed;top:12px;right:12px;min-width:48px;min-h
 .phones.one{grid-template-columns:minmax(12rem,22rem)}
 .phones img{border:1px solid var(--line)}
 @media (max-width:40rem){.clips{grid-template-columns:1fr}.phones{grid-template-columns:1fr 1fr}.phones.one{grid-template-columns:1fr}}
+
+/* 2026-12-09 M4: phones swipe through the Watch clips instead of scrolling past six stacked cards */
+@media (max-width:40rem){
+  .grid.watch{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;padding-bottom:.6rem;overscroll-behavior-x:contain}
+  .grid.watch>.card{flex:0 0 84%;scroll-snap-align:start}
+  .grid.watch>.card figure.loop video{max-height:none}
+}
+#watch>p:first-of-type::after{content:' Swipe for more →';color:var(--muted)}
+@media (min-width:40.01rem){#watch>p:first-of-type::after{content:''}}
