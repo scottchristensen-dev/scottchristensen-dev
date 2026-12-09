@@ -66,4 +66,10 @@ Contact: scott@scottchristensen.dev
 - [Home](https://scottchristensen.dev/): Scott Christensen: computer and machine repair technician since 2010, now building and operating AI-driven software — applications, automation and a multi-model AI lab on a self-managed Linux server. CompTIA A+ in progress.
 - [Projects](https://scottchristensen.dev/projects.html): Projects by Scott Christensen: Hermes and the apps built on it (Iris, Lynceus, Epochron, Atlas, Omnibus, HIL + Tabula, App Ladder, Career Command, Night Shift), the AI Lab, ProReady with a CompTIA A+ course, a home server and a personal automated trading system.
 
+- [Hermes](https://scottchristensen.dev/case-hermes.html): Hermes: Scott Christensen's self-hosted platform — 57 studios in seven groups, a priority job queue, unattended overnight builds, a phone companion and strict guard rails, on his own Linux server.
+- [Arcade](https://scottchristensen.dev/case-arcade.html): How Scott Christensen's Arcade is built: 18 Godot games on one shared kit, playable in the browser full screen on desktop and phone, with real gameplay clips of each.
+- [Barad-dûr](https://scottchristensen.dev/case-barad-dur.html): Barad-dûr: an assistant layer over Scott Christensen's Hermes, AI Lab and Iris that plans with existing tools, acts only with proof, earns trust step by step and keeps an undo for every action. In progress.
+- [Kairos](https://scottchristensen.dev/case-kairos.html): Kairos: the priority job queue on Scott Christensen's Hermes server — shadow mode first, a heat guard that pauses heavy jobs, and lanes for builds, renders and tests.
+- [Agora](https://scottchristensen.dev/case-agora.html): Agora: Scott Christensen's Android and Linux app hub for his self-hosted apps — a Top 5 on open, browser-style tabs, a combined remote terminal and screen, and a home-screen widget.
+
 Sitemap: https://scottchristensen.dev/sitemap.xml
