@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arcade — case study</title>
-<meta name="description" content="[EDIT] One sentence: what Arcade is and the result.">
+<title>Arcade — Scott Christensen</title>
+<meta name="description" content="How Scott Christensen&#x27;s Arcade is built: 18 Godot games on one shared kit, playable in the browser full screen on desktop and phone, with real gameplay clips of each.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
@@ -40,28 +40,50 @@
 <main id="main">
 <!-- block:cs-intro -->
 <section class="hero"><h1>Arcade</h1>
-<p class="pitch">[EDIT] One line: what it is and who it is for.</p>
+<p class="pitch">18 browser-playable games built in Godot on one shared kit — puzzles, runners, a first-person arena, racing, tower defence and a painting toy. Each is also an Android app.</p>
+<p class="m">Built with Claude under my direction · Godot 4 (GDScript), WebAssembly, Android</p>
+<p><a class="btn" href="play.html">Play in your browser ↗</a></p>
 <p><a class="btn ghost" href="projects.html">← All projects</a></p></section>
 <!-- /block -->
 
-<!-- block:cs-problem -->
-<section><h2>The problem</h2>
-<p>[EDIT] What was going wrong, and for whom.</p></section>
+<!-- block:cs-media -->
+<section><figure class="loop"><video autoplay muted loop playsinline preload="metadata" width="960" height="540" poster="assets/img/arcade-reel-poster.webp" aria-label="32-second silent reel: two seconds of real play from 16 Arcade games, each named in the corner." data-loop><source src="assets/video/arcade-reel.mp4" type="video/mp4"></video><figcaption>Real play, not mock-ups: each game&#x27;s web build rendered on my server with a small input script (some games use their own test bot).</figcaption></figure></section>
 <!-- /block -->
 
-<!-- block:cs-built -->
-<section><h2>What I built</h2>
-<p>[EDIT] What you made and how it works.</p></section>
+<!-- block:cs-s1 -->
+<section><h2>Watch each game</h2>
+<div class="clips"><article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-arena.webp" aria-label="Arena Shooter: 8 seconds of real play, silent"><source src="assets/video/game-arena.mp4" type="video/mp4"></video><h3>Arena Shooter</h3><p>First-person waves on the beat; the clip runs the game&#x27;s own test bot.</p><p><a class="btn ghost" href="play.html#g=arena">▶ Play Arena Shooter</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-race.webp" aria-label="Driftline: 8 seconds of real play, silent"><source src="assets/video/game-race.mp4" type="video/mp4"></video><h3>Driftline</h3><p>Anti-grav racing: hold a turn to drift, let go to boost.</p><p><a class="btn ghost" href="play.html#g=race">▶ Play Driftline</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-hex.webp" aria-label="Hex Dodge: 8 seconds of real play, silent"><source src="assets/video/game-hex.mp4" type="video/mp4"></video><h3>Hex Dodge</h3><p>Spin through the gaps while the walls close in on the beat (Zen mode).</p><p><a class="btn ghost" href="play.html#g=hex">▶ Play Hex Dodge</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-pidi.webp" aria-label="Pidima: 8 seconds of real play, silent"><source src="assets/video/game-pidi.mp4" type="video/mp4"></video><h3>Pidima</h3><p>My own run-and-jump engine: Quick Run with keyboard input.</p><p><a class="btn ghost" href="play.html#g=pidi">▶ Play Pidima</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-kick.webp" aria-label="Kickoff: 8 seconds of real play, silent"><source src="assets/video/game-kick.mp4" type="video/mp4"></video><h3>Kickoff</h3><p>Penalty shots against a keeper that reads you.</p><p><a class="btn ghost" href="play.html#g=kick">▶ Play Kickoff</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-marble.webp" aria-label="Marble Roll: 8 seconds of real play, silent"><source src="assets/video/game-marble.mp4" type="video/mp4"></video><h3>Marble Roll</h3><p>Roll and jump along a floating track in the sky.</p><p><a class="btn ghost" href="play.html#g=marble">▶ Play Marble Roll</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-stride.webp" aria-label="Longstride: 8 seconds of real play, silent"><source src="assets/video/game-stride.mp4" type="video/mp4"></video><h3>Longstride</h3><p>Lane-switching runner: hurdles, bars and walls.</p><p><a class="btn ghost" href="play.html#g=stride">▶ Play Longstride</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-hold.webp" aria-label="Holdfast: 8 seconds of real play, silent"><source src="assets/video/game-hold.mp4" type="video/mp4"></video><h3>Holdfast</h3><p>Tower defence: build along the path, start the wave.</p><p><a class="btn ghost" href="play.html#g=hold">▶ Play Holdfast</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-facet.webp" aria-label="Facet: 8 seconds of real play, silent"><source src="assets/video/game-facet.mp4" type="video/mp4"></video><h3>Facet</h3><p>Swap gems, line up three, chain the cascades.</p><p><a class="btn ghost" href="play.html#g=facet">▶ Play Facet</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-bloom.webp" aria-label="Hex Bloom: 8 seconds of real play, silent"><source src="assets/video/game-bloom.mp4" type="video/mp4"></video><h3>Hex Bloom</h3><p>Turn three tiles at once to match colours.</p><p><a class="btn ghost" href="play.html#g=bloom">▶ Play Hex Bloom</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-decant.webp" aria-label="Decant: 8 seconds of real play, silent"><source src="assets/video/game-decant.mp4" type="video/mp4"></video><h3>Decant</h3><p>Pour colours until each tube holds one.</p><p><a class="btn ghost" href="play.html#g=decant">▶ Play Decant</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-arrows.webp" aria-label="Arrow Escape: 8 seconds of real play, silent"><source src="assets/video/game-arrows.mp4" type="video/mp4"></video><h3>Arrow Escape</h3><p>Tap an arrow; if its way is clear it flies out.</p><p><a class="btn ghost" href="play.html#g=arrows">▶ Play Arrow Escape</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-triad.webp" aria-label="Triad: 8 seconds of real play, silent"><source src="assets/video/game-triad.mp4" type="video/mp4"></video><h3>Triad</h3><p>Tap tiles into the tray; three alike clear.</p><p><a class="btn ghost" href="play.html#g=triad">▶ Play Triad</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-twofold.webp" aria-label="Twofold: 8 seconds of real play, silent"><source src="assets/video/game-twofold.mp4" type="video/mp4"></video><h3>Twofold</h3><p>Drag two the same together; they grow into one.</p><p><a class="btn ghost" href="play.html#g=twofold">▶ Play Twofold</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-tessera.webp" aria-label="Tessera: 8 seconds of real play, silent"><source src="assets/video/game-tessera.mp4" type="video/mp4"></video><h3>Tessera</h3><p>Fill a row or column to clear it.</p><p><a class="btn ghost" href="play.html#g=tessera">▶ Play Tessera</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-mill.webp" aria-label="Millstead: 8 seconds of real play, silent"><source src="assets/video/game-mill.mp4" type="video/mp4"></video><h3>Millstead</h3><p>An idle town that grows from one lemon stand.</p><p><a class="btn ghost" href="play.html#g=mill">▶ Play Millstead</a></p></article>
+<article class="clip"><video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/img/game-art.webp" aria-label="Art Toy: 8 seconds of real play, silent"><source src="assets/video/game-art.mp4" type="video/mp4"></video><h3>Art Toy</h3><p>No score: lead a swarm that paints.</p><p><a class="btn ghost" href="play.html#g=art">▶ Play Art Toy</a></p></article></div><p>Starfall Tetris has no clip yet — its controls are touch gestures my input script doesn&#x27;t drive. Play it in the Arcade instead.</p></section>
 <!-- /block -->
 
-<!-- block:cs-stack -->
-<section><h2>Stack</h2>
-<ul class="tags"><li>[EDIT]</li><li>[EDIT]</li><li>[EDIT]</li></ul></section>
+<!-- block:cs-s2 -->
+<section><h2>One kit, many games</h2>
+<ul><li>Every game shares the same title screen, settings, pause, goals, daily challenge and a weekly twist, so a new game only writes its own rules.</li><li>Layouts adapt: on a phone the title stacks its buttons; on a wide screen the same game lays out sideways.</li><li>Music is built in layers that fade in as play gets harder; twelve world looks change colours, patterns and instruments.</li></ul></section>
 <!-- /block -->
 
-<!-- block:cs-result -->
-<section><h2>The result</h2>
-<p>[EDIT] What changed because of it.</p></section>
+<!-- block:cs-s3 -->
+<section><h2>Playing on this site</h2>
+<ul><li>One shared engine file for all 18 games — only the first game is a big download.</li><li>Each game runs in its own sandboxed frame under the site&#x27;s strict security policy; ✕ closes it and frees everything.</li><li>⛶ Full screen on desktop and phone; on a wide screen, ▭ Wide fills the whole screen and ▯ Phone keeps the phone shape. The game re-lays itself out live, no reload.</li></ul></section>
+<!-- /block -->
+
+<!-- block:cs-s4 -->
+<section><h2>How these clips were made</h2>
+<ul><li>Each clip is the real web build of the game, rendered on my server with Godot&#x27;s own renderer at a fixed 30 frames a second.</li><li>A small script presses the first mode button and then taps, drags or holds keys; puzzle and defence games use their own built-in test bot.</li><li>The same renders checked every game&#x27;s wide layout before the Wide switch was turned on.</li></ul></section>
 <!-- /block -->
 </main>
 <footer><p>© Scott Christensen · <a href="mailto:scott@scottchristensen.dev">scott@scottchristensen.dev</a></p><!-- hx:fsocial --><p><span class="social" aria-label="Profiles"><a href="https://github.com/scottchristensen-dev" rel="me noopener">GitHub</a></span></p><!-- /hx:fsocial -->
