@@ -57,3 +57,14 @@ html.embed .pl-stage{inset:0}
 html.embed body{margin:0;background:#0d1520}
 
 .note.warn{border-color:#b89a5a}.note.warn[hidden]{display:none}
+
+/* Arcade 2026-12-09: desktop full screen + Phone/Wide switch */
+.pl-tools{display:inline-flex;gap:.3rem;flex:0 0 auto}
+.pl-tool{min-height:44px;padding:0 .8rem;border-radius:22px;border:1px solid #2b3a4c;background:#0d1520;color:#e8dfc8;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.pl-tool[hidden]{display:none}
+.pl-tool[aria-pressed="true"]{border-color:#c9a54a;color:#f0e2b6}
+.pl-tool:focus-visible{outline:3px solid #c9a54a;outline-offset:2px}
+.pl-hint{margin-left:auto}
+.ar-player:fullscreen{width:100%;height:100%}
+.ar-player:fullscreen .pl-bar{height:44px}
+@media (max-width:40rem){ .pl-tool{padding:0 .6rem;font-size:.85rem} #ar-layout{display:none} }

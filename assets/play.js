@@ -25,6 +25,8 @@
     twofold:{name:'Twofold',pck:186616,file:'twofold-7b1a4c73.pck'}
   };
   /* Card text, tags and order. Tags: puzzle · action · 3d · build · creative. */
+  /* Games whose layout works on a wide screen (all 18 checked 2026-12-09: each pack rendered at 1600×900 on its title and in play — the kit lays out sideways). A game not listed always uses the phone shape. */
+  var WIDE={starfall:1,bloom:1,hex:1,tessera:1,marble:1,art:1,arena:1,arrows:1,decant:1,facet:1,hold:1,kick:1,stride:1,mill:1,pidi:1,race:1,triad:1,twofold:1};
   var INFO={
     starfall:{tag:'puzzle',line:'Falling blocks across four strange skies; eight modes, including a versus bot.',how:'Touch · mouse'},
     bloom:{tag:'puzzle',line:'Turn three tiles, match colours, grow a bloom. Five modes.',how:'Touch · mouse'},
@@ -77,12 +79,18 @@
       try{ parent.postMessage({arcade:'failed',id:id},location.origin); }catch(e){} }
     if(typeof Engine==='undefined'){ fail('The game engine did not load. Check your connection and reload.'); return; }
     if(!Engine.isWebGLAvailable()){ fail('3D graphics (WebGL) are switched off in this browser, so the game cannot start. '+glHelp()+' The games also run on any recent phone.'); return; }
-    var cv=$('canvas'), box=cv.parentNode, started=false;
-    function fit(){ // portrait games: the whole space on a phone, a 9:16 column on a wide screen
-      var w=box.clientWidth, h=box.clientHeight, cw=Math.floor(Math.min(w, h*9/16));
+    var cv=$('canvas'), box=cv.parentNode, started=false, wide=q().get('wide')==='1';
+    function fit(){ // Phone: a 9:16 column as tall as the screen. Wide (games that lay out sideways): the whole space.
+      var w=box.clientWidth, h=box.clientHeight, cw=wide?w:Math.floor(Math.min(w, h*9/16));
+      if(cw<1||h<1) return;
       cv.style.width=cw+'px'; cv.style.height=h+'px';
-      if(!started){ var r=Math.min(window.devicePixelRatio||1,2); cv.width=Math.round(cw*r); cv.height=Math.round(h*r); } }
+      // the engine runs with canvasResizePolicy 0 and follows the canvas buffer size, so resizing it here
+      // (window resize, full screen, Phone/Wide switch) re-lays the game out live — no reload
+      var r=Math.min(window.devicePixelRatio||1,2), bw=Math.round(cw*r), bh=Math.round(h*r);
+      if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; } }
     fit(); window.addEventListener('resize',fit);
+    window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data||e.data.arcade!=='layout') return;
+      wide=!!e.data.wide; fit(); if(started) cv.focus(); });
     var sizes={}; sizes[BASE+'.wasm']=WASM; sizes[pack(id,g)]=g.pck;
     var engine=new Engine({executable:BASE, mainPack:pack(id,g), canvas:cv, canvasResizePolicy:0,
       focusCanvas:true, fileSizes:sizes, args:[], experimentalVK:false, ensureCrossOriginIsolationHeaders:false,
@@ -121,16 +129,42 @@
         Array.prototype.forEach.call(grid.children,function(c){ c.hidden=filter!=='all'&&c.dataset.tag!==filter; }); });
     }
     function visible(){ return ids.filter(function(k){ return filter==='all'||(INFO[k]||{}).tag===filter; }); }
+    /* Desktop: ⛶ full screen (the whole player: bar + game) and a Phone / Wide layout switch for games that lay
+       out sideways. Wide is remembered; phones in portrait never see the switch (both layouts are the same there). */
+    var fsBtn=$('ar-fs'), lyBtn=$('ar-layout'), canFS=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+    var pref='wide'; try{ pref=localStorage.getItem('arcade-layout')||'wide'; }catch(e){}
+    function isFS(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
+    function landscape(){ return window.innerWidth>window.innerHeight*1.1; }
+    function wideNow(){ return !!(cur&&WIDE[cur]&&pref==='wide'&&landscape()); }
+    function syncUI(){
+      if(fsBtn){ fsBtn.hidden=!canFS; var on=isFS(); fsBtn.setAttribute('aria-pressed',on);
+        var sm=window.innerWidth<640; fsBtn.textContent=on?(sm?'⤡':'⤡ Exit full screen'):(sm?'⛶':'⛶ Full screen'); fsBtn.setAttribute('aria-label',on?'Leave full screen':'Play full screen'); }
+      if(lyBtn){ lyBtn.hidden=!(cur&&WIDE[cur]&&landscape()); var w=wideNow();
+        lyBtn.setAttribute('aria-pressed',w); lyBtn.textContent=w?'▭ Wide':'▯ Phone';
+        lyBtn.setAttribute('aria-label',w?'Wide layout on — switch to the phone shape':'Phone shape — switch to the wide layout'); }
+    }
+    function tellLayout(){ try{ frame.contentWindow.postMessage({arcade:'layout',wide:wideNow()},location.origin); }catch(e){} syncUI(); }
+    function toggleFS(){
+      if(isFS()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); return; }
+      var r=(ov.requestFullscreen||ov.webkitRequestFullscreen); if(!r) return;
+      try{ var p=r.call(ov,{navigationUI:'hide'}); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+    }
+    if(fsBtn) fsBtn.addEventListener('click',toggleFS);
+    if(lyBtn) lyBtn.addEventListener('click',function(){ pref=wideNow()?'phone':'wide';
+      try{ localStorage.setItem('arcade-layout',pref); }catch(e){} tellLayout(); });
+    document.addEventListener('fullscreenchange',syncUI); document.addEventListener('webkitfullscreenchange',syncUI);
+    window.addEventListener('resize',function(){ if(cur) tellLayout(); });
     function open(id,push){
       var g=GAMES[id]; if(!g) return;
       if(cur===''){ scrollY=window.scrollY; }
       cur=id; title.textContent=g.name; hint.textContent='Loading…';
-      frame.src='play-game.html?g='+encodeURIComponent(id)+'&embed=1';
+      frame.src='play-game.html?g='+encodeURIComponent(id)+'&embed=1'+(wideNow()?'&wide=1':''); syncUI();
       ov.hidden=false; document.body.classList.add('ar-open'); $('ar-close').focus();
       if(push!==false){ try{ history.pushState({g:id},'','#g='+id); }catch(e){} }
     }
     function close(pop){
       if(cur===''){ return; }
+      if(isFS()){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){} }
       frame.src='about:blank'; ov.hidden=true; document.body.classList.remove('ar-open');
       var was=cur; cur='';
       window.scrollTo(0,scrollY);
@@ -142,10 +176,14 @@
     $('ar-close').addEventListener('click',function(){ close(false); });
     $('ar-next').addEventListener('click',function(){ step(1); });
     $('ar-prev').addEventListener('click',function(){ step(-1); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) close(false); });
+    document.addEventListener('keydown',function(e){
+      if(!cur) return;
+      if(e.key==='Escape'&&!isFS()) close(false);
+      else if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); toggleFS(); } });
     window.addEventListener('popstate',function(){ var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false); else close(true); });
     window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data||!e.data.arcade) return;
-      hint.textContent=e.data.arcade==='started'?'Running · ✕ brings you back':'Could not start · ✕ or ▸ for another game'; });
+      hint.textContent=e.data.arcade==='started'?'Running · ✕ brings you back':'Could not start · ✕ or ▸ for another game';
+      if(e.data.arcade==='started') tellLayout(); });
     var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false);
   }
   function init(){ player(); arcade(); }
