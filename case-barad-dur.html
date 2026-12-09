@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barad-dur — case study</title>
-<meta name="description" content="[EDIT] One sentence: what Barad-dur is and the result.">
+<title>Barad-dûr — Scott Christensen</title>
+<meta name="description" content="Barad-dûr: an assistant layer over Scott Christensen&#x27;s Hermes, AI Lab and Iris that plans with existing tools, acts only with proof, earns trust step by step and keeps an undo for every action. In progress.">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
@@ -39,29 +39,25 @@
 <button type="button" class="theme" data-theme-toggle aria-label="Switch light or dark">🌓</button></header>
 <main id="main">
 <!-- block:cs-intro -->
-<section class="hero"><h1>Barad-dur</h1>
-<p class="pitch">[EDIT] One line: what it is and who it is for.</p>
+<section class="hero"><h1>Barad-dûr</h1>
+<p class="pitch">An assistant layer over Hermes, the AI Lab and Iris: I ask in plain words, it plans with the tools those systems already have, acts, and shows proof. In progress.</p>
+<p class="m">Part of Hermes · Built with Claude under my direction · Python · Status: built, live testing in progress</p>
 <p><a class="btn ghost" href="projects.html">← All projects</a></p></section>
 <!-- /block -->
 
-<!-- block:cs-problem -->
-<section><h2>The problem</h2>
-<p>[EDIT] What was going wrong, and for whom.</p></section>
+<!-- block:cs-s1 -->
+<section><h2>What it does</h2>
+<ul><li>Takes a request in plain words — typed, or by voice through Iris — and plans it with the tools Hermes, the AI Lab and Iris already expose.</li><li>Background jobs (digests, follow-ups, self-checks) run as their own services and survive restarts.</li><li>A Sunday review sums up what it did and what is waiting on me.</li></ul></section>
 <!-- /block -->
 
-<!-- block:cs-built -->
-<section><h2>What I built</h2>
-<p>[EDIT] What you made and how it works.</p></section>
+<!-- block:cs-s2 -->
+<section><h2>Proof or it isn&#x27;t done</h2>
+<ul><li>A job is never marked done without evidence — a file, a sent message, a screenshot. Without it the job says “not verified”.</li><li>Of 171 tools it could call, 140 are offered to its planner; 31 are held back, each with a written reason. A test fails if a new tool appears without one.</li><li>Trust is earned: new kinds of action start as ask-first and only run on their own after a clean record. Every action has an undo.</li></ul></section>
 <!-- /block -->
 
-<!-- block:cs-stack -->
-<section><h2>Stack</h2>
-<ul class="tags"><li>[EDIT]</li><li>[EDIT]</li><li>[EDIT]</li></ul></section>
-<!-- /block -->
-
-<!-- block:cs-result -->
-<section><h2>The result</h2>
-<p>[EDIT] What changed because of it.</p></section>
+<!-- block:cs-s3 -->
+<section><h2>Status</h2>
+<p>Code built with a 288-test suite; the first end-to-end run recorded, assembled and emailed a demo reel. The phone bridge is still a stub — listed here as work in progress, not a finished claim.</p></section>
 <!-- /block -->
 </main>
 <footer><p>© Scott Christensen · <a href="mailto:scott@scottchristensen.dev">scott@scottchristensen.dev</a></p><!-- hx:fsocial --><p><span class="social" aria-label="Profiles"><a href="https://github.com/scottchristensen-dev" rel="me noopener">GitHub</a></span></p><!-- /hx:fsocial -->
