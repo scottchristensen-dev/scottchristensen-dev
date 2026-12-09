@@ -4,48 +4,48 @@
    play_sync (Website Studio) rewrites GAMES entries (name, pck, file) when the Arcade ships a new pack — keep that shape. */
 (function(){
   var GAMES={
-    starfall:{name:'Starfall Tetris',pck:2287412,file:'starfall-8776658d.pck'},
-    bloom:{name:'Hex Bloom',pck:273176,file:'bloom-945219e3.pck'},
-    hex:{name:'Hex Dodge',pck:171672,file:'hex-caa7820d.pck'},
-    tessera:{name:'Tessera',pck:198244,file:'tessera-2674e320.pck'},
-    marble:{name:'Marble Roll',pck:220584,file:'marble-dd85e20c.pck'},
-    art:{name:'Art Toy',pck:276688,file:'art-a0b03412.pck'}
+    starfall:{name:'Starfall Tetris',pck:2290576,file:'starfall-09b243ce.pck'},
+    bloom:{name:'Hex Bloom',pck:294792,file:'bloom-749bf21e.pck'},
+    hex:{name:'Hex Dodge',pck:174852,file:'hex-1d04c173.pck'},
+    tessera:{name:'Tessera',pck:203632,file:'tessera-3e8a1908.pck'},
+    marble:{name:'Marble Roll',pck:223748,file:'marble-a16bf6b1.pck'},
+    art:{name:'Art Toy',pck:280844,file:'art-c9ef280f.pck'}
 ,
-    arena:{name:'Arena Shooter',pck:202836,file:'arena-a352c203.pck'},
-    arrows:{name:'Arrow Escape',pck:183120,file:'arrows-303898e9.pck'},
-    decant:{name:'Decant',pck:180240,file:'decant-f7466c0a.pck'},
-    facet:{name:'Facet',pck:201680,file:'facet-78d16f21.pck'},
-    hold:{name:'Holdfast',pck:181852,file:'hold-c8cf7461.pck'},
-    kick:{name:'Kickoff',pck:182588,file:'kick-21057599.pck'},
-    stride:{name:'Longstride',pck:181360,file:'stride-6c1d69b5.pck'},
-    mill:{name:'Millstead',pck:178040,file:'mill-b3481f29.pck'},
-    pidi:{name:'Pidima',pck:273600,file:'pidi-ffb45cd3.pck'},
-    race:{name:'Driftline',pck:225808,file:'race-3b7ad5eb.pck'},
-    triad:{name:'Triad',pck:186844,file:'triad-8c698405.pck'},
-    twofold:{name:'Twofold',pck:189108,file:'twofold-6e780cc5.pck'}
+    arena:{name:'Arena Shooter',pck:206000,file:'arena-5576ce72.pck'},
+    arrows:{name:'Arrow Escape',pck:187292,file:'arrows-2c2b8a28.pck'},
+    decant:{name:'Decant',pck:184412,file:'decant-751b8b04.pck'},
+    facet:{name:'Facet',pck:206396,file:'facet-811c0c3c.pck'},
+    hold:{name:'Holdfast',pck:185016,file:'hold-f146be84.pck'},
+    kick:{name:'Kickoff',pck:185752,file:'kick-372eb561.pck'},
+    stride:{name:'Longstride',pck:184524,file:'stride-7eb30c90.pck'},
+    mill:{name:'Millstead',pck:181956,file:'mill-ab99c56a.pck'},
+    pidi:{name:'Pidima',pck:276780,file:'pidi-37c3be50.pck'},
+    race:{name:'Driftline',pck:230428,file:'race-9bc751c7.pck'},
+    triad:{name:'Triad',pck:191736,file:'triad-38b02511.pck'},
+    twofold:{name:'Twofold',pck:192816,file:'twofold-49e8fbd6.pck'}
   };
   /* Card text, tags and order. Tags: puzzle · action · 3d · build · creative. */
   /* Games whose layout works on a wide screen (all 18 checked 2026-12-09: each pack rendered at 1600×900 on its title and in play — the kit lays out sideways). A game not listed always uses the phone shape. */
   var WIDE={starfall:1,bloom:1,hex:1,tessera:1,marble:1,art:1,arena:1,arrows:1,decant:1,facet:1,hold:1,kick:1,stride:1,mill:1,pidi:1,race:1,triad:1,twofold:1};
   var INFO={
-    starfall:{tag:'puzzle',line:'Falling blocks across four strange skies; eight modes, including a versus bot.',how:'Touch · mouse'},
-    bloom:{tag:'puzzle',line:'Turn three tiles, match colours, grow a bloom. Five modes.',how:'Touch · mouse'},
-    hex:{tag:'action',line:'Spin through the gaps; the walls land on the beat.',how:'Touch · mouse'},
-    tessera:{tag:'puzzle',line:'Fill a row or column to clear it; includes a 40-board adventure.',how:'Drag'},
-    marble:{tag:'3d',line:'Roll, jump and boost on the beat across 12 tracks.',how:'Drag · jump'},
-    art:{tag:'creative',line:'No score: lead a swarm that paints, and the ink plays notes.',how:'Drag'},
-    twofold:{tag:'puzzle',line:'Drag two the same together; they grow into one. 12 levels, 14 world looks.',how:'Drag'},
-    triad:{tag:'puzzle',line:'Tap tiles into the tray; three alike clear. Keep the tray from filling.',how:'Tap'},
-    facet:{tag:'puzzle',line:'Swap gems, line up three or more, chain the cascades.',how:'Swap'},
-    decant:{tag:'puzzle',line:'Pour the colours until each tube holds one. Calm, with a timer if you want it.',how:'Tap'},
-    arrows:{tag:'puzzle',line:'Tap an arrow; if its way is clear, it flies out. Empty the board.',how:'Tap'},
-    pidi:{tag:'action',line:'Run, jump, reach the flag. My own run-and-jump engine.',how:'Touch · keys'},
-    stride:{tag:'action',line:'Endless lane runner: swipe to switch, up to jump, down to slide.',how:'Swipe · keys'},
-    kick:{tag:'action',line:'One tap to shoot; read the keeper. Penalty rounds that get sharper.',how:'Tap'},
-    arena:{tag:'3d',line:'First-person waves that land on the beat; three arenas.',how:'Drag to look · tap to fire · WASD'},
-    race:{tag:'3d',line:'Driftline: anti-grav racing. Hold a turn to drift, let go to boost.',how:'Touch · keys'},
-    hold:{tag:'build',line:'Holdfast: build towers on the path and hold the gate through the waves.',how:'Tap'},
-    mill:{tag:'build',line:'Millstead: grow a town from one lemon stand. A quiet tycoon.',how:'Tap'}
+    starfall:{tag:'puzzle',line:'Falling blocks across four strange skies; eight modes, including a versus bot.',how:'Touch · keys: arrows, Space drop, C hold'},
+    bloom:{tag:'puzzle',line:'Turn three tiles, match colours, grow a bloom. Five modes.',how:'Touch · keys: arrows pick, E / Q turn'},
+    hex:{tag:'action',line:'Spin through the gaps; the walls land on the beat.',how:'Touch · keys: ← →'},
+    tessera:{tag:'puzzle',line:'Fill a row or column to clear it; includes a 40-board adventure.',how:'Drag · keys: 1–3 pick, arrows, Enter, R turn'},
+    marble:{tag:'3d',line:'Roll, jump and boost on the beat across 12 tracks.',how:'Drag · keys: arrows, Space jump'},
+    art:{tag:'creative',line:'No score: lead a swarm that paints, and the ink plays notes.',how:'Drag · keys: arrows steer, Space dive'},
+    twofold:{tag:'puzzle',line:'Drag two the same together; they grow into one. 12 levels, 14 world looks.',how:'Drag · keys: arrows, Enter pick / drop'},
+    triad:{tag:'puzzle',line:'Tap tiles into the tray; three alike clear. Keep the tray from filling.',how:'Tap · keys: arrows, Enter'},
+    facet:{tag:'puzzle',line:'Swap gems, line up three or more, chain the cascades.',how:'Swap · keys: arrows, Enter + arrow swaps'},
+    decant:{tag:'puzzle',line:'Pour the colours until each tube holds one. Calm, with a timer if you want it.',how:'Tap · keys: arrows, Enter'},
+    arrows:{tag:'puzzle',line:'Tap an arrow; if its way is clear, it flies out. Empty the board.',how:'Tap · keys: arrows, Enter'},
+    pidi:{tag:'action',line:'Run, jump, reach the flag. My own run-and-jump engine.',how:'Touch · keys: arrows / WASD, Space jump'},
+    stride:{tag:'action',line:'Endless lane runner: swipe to switch, up to jump, down to slide.',how:'Swipe · keys: arrows / WASD'},
+    kick:{tag:'action',line:'One tap to shoot; read the keeper. Penalty rounds that get sharper.',how:'Tap · keys: arrows, Space'},
+    arena:{tag:'3d',line:'First-person waves that land on the beat; three arenas.',how:'Drag to look · tap to fire · WASD, Space'},
+    race:{tag:'3d',line:'Driftline: anti-grav racing. Hold a turn to drift, let go to boost.',how:'Touch · keys: ← →, Space'},
+    hold:{tag:'build',line:'Holdfast: build towers on the path and hold the gate through the waves.',how:'Tap · keys: 1–4, Enter'},
+    mill:{tag:'build',line:'Millstead: grow a town from one lemon stand. A quiet tycoon.',how:'Tap · keys: ↑ ↓, Enter, → buy, C cart'}
   };
   var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art'];
   var TAGS={all:'All',puzzle:'Puzzle',action:'Action','3d':'3D',build:'Build',creative:'Creative'};
@@ -99,6 +99,9 @@
     engine.startGame({onProgress:function(cur,total){
       if(total>0){ bar.value=cur/total; msg.textContent='Loading '+g.name+' — '+mb(cur)+' of '+mb(total)+' MB'; }
       else msg.textContent='Loading '+g.name+'…';
+    // 2026-12-09: Shift+Esc leaves the game (plain Esc stays the game's own pause / back)
+    if(parent!==window) document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&e.shiftKey){ e.preventDefault();
+      try{ parent.postMessage({arcade:'close'},location.origin); }catch(x){} } },true);
     }}).then(function(){ started=true; load.hidden=true; stage.classList.add('on'); cv.focus();
       try{ parent.postMessage({arcade:'started',id:id},location.origin); }catch(e){}
     }, function(e){ fail('The game could not start: '+((e&&e.message)||e)+'. Tap ✕ and try again.'); });
@@ -159,7 +162,7 @@
       if(cur===''){ scrollY=window.scrollY; }
       cur=id; title.textContent=g.name; hint.textContent='Loading…';
       frame.src='play-game.html?g='+encodeURIComponent(id)+'&embed=1'+(wideNow()?'&wide=1':''); syncUI();
-      ov.hidden=false; document.body.classList.add('ar-open'); $('ar-close').focus();
+      ov.hidden=false; document.body.classList.add('ar-open'); keys();
       if(push!==false){ try{ history.pushState({g:id},'','#g='+id); }catch(e){} }
     }
     function close(pop){
@@ -173,6 +176,11 @@
     }
     function step(d){ var v=visible(), i=v.indexOf(cur); if(v.length<2) return; open(v[(i+d+v.length)%v.length]); }
     grid.addEventListener('click',function(e){ var b=e.target.closest('[data-play]'); if(b) open(b.dataset.play); });
+    // 2026-12-09: keyboard play — keys go to the game frame, not the page (arrows used to scroll the page and the
+    // game never heard them). Re-focus on load, on start, and whenever the stage itself is clicked.
+    function keys(){ if(!cur) return; try{ frame.focus({preventScroll:true}); if(frame.contentWindow) frame.contentWindow.focus(); }catch(e){} }
+    frame.addEventListener('load',keys);
+    ov.addEventListener('click',function(e){ if(!e.target.closest('button,a')) keys(); });
     $('ar-close').addEventListener('click',function(){ close(false); });
     $('ar-next').addEventListener('click',function(){ step(1); });
     $('ar-prev').addEventListener('click',function(){ step(-1); });
@@ -182,8 +190,9 @@
       else if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); toggleFS(); } });
     window.addEventListener('popstate',function(){ var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false); else close(true); });
     window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data||!e.data.arcade) return;
-      hint.textContent=e.data.arcade==='started'?'Running · ✕ brings you back':'Could not start · ✕ or ▸ for another game';
-      if(e.data.arcade==='started') tellLayout(); });
+      if(e.data.arcade==='close'){ close(false); return; }
+      hint.textContent=e.data.arcade==='started'?'Running · ✕ or Shift+Esc brings you back':'Could not start · ✕ or ▸ for another game';
+      if(e.data.arcade==='started'){ tellLayout(); keys(); } });
     var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false);
   }
   function init(){ player(); arcade(); }
