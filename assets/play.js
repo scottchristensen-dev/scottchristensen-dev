@@ -53,13 +53,13 @@
     race:{tag:'3d',line:'Driftline: anti-grav racing. Hold a turn to drift, let go to boost.',how:'Touch · keys: ← →, Space'},
     hold:{tag:'build',line:'Holdfast: build towers on the path and hold the gate through the waves.',how:'Tap · keys: 1–4, Enter'},
     mill:{tag:'build',line:'Millstead: grow a town from one lemon stand. A quiet tycoon.',how:'Tap · keys: ↑ ↓, Enter, → buy, C cart'},
-    case:{tag:'',line:'A quiet study, a locked case, and only logic to open it.',how:'Touch'},
-    dive:{tag:'',line:'Dig deep, haul treasure, surface before your air runs out.',how:'Touch'},
-    paddle:{tag:'',line:'Tap to the beat. Keep the riverboat singing.',how:'Touch'},
-    sherwood:{tag:'',line:'Draw, aim, let fly. Beat the wind and the Sheriff\'s men.',how:'Touch'},
-    wing:{tag:'',line:'Hold to dive, let go to soar. Fly to the second star.',how:'Touch'},
-    escape:{tag:'',line:'A locked room, a story, and the way out.',how:'Touch'},
-    tumble:{tag:'',line:'Turn the room. Down follows you.',how:'Touch'}
+    case:{tag:'puzzle',line:'A quiet study, a locked case, and only logic to open it.',how:'Tap the grid · accuse when sure'},
+    dive:{tag:'action',line:'Dig deep, haul treasure, surface before your air runs out.',how:'Hold a direction to swim or drill'},
+    paddle:{tag:'action',line:'Tap to the beat. Keep the riverboat singing.',how:'Tap a lane on the beat · hold long notes'},
+    sherwood:{tag:'action',line:'Draw, aim, let fly. Beat the wind and the Sheriff\'s men.',how:'Aim and let fly · mind the wind'},
+    wing:{tag:'action',line:'Hold to dive, let go to soar. Fly to the second star.',how:'Hold to dive, let go to soar'},
+    escape:{tag:'puzzle',line:'A locked room, a story, and the way out.',how:'Tap to search · hold an item, tap where it fits'},
+    tumble:{tag:'puzzle',line:'Turn the room. Down follows you.',how:'Drag to turn the room · tap a lit cell'}
   };
   var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art','case','dive','paddle','sherwood','wing','escape','tumble'];
   var TAGS={all:'All',puzzle:'Puzzle',action:'Action','3d':'3D',build:'Build',creative:'Creative'};
