@@ -27,7 +27,9 @@
     dive:{name:'Fathom',pck:195580,file:'dive-cfd8374c.pck'},
     paddle:{name:'Paddlewheel',pck:204688,file:'paddle-6e87fc64.pck'},
     sherwood:{name:'Sherwood',pck:188764,file:'sherwood-fe1c9d66.pck'},
-    wing:{name:'Second Star',pck:202428,file:'wing-ebe89f7e.pck'}
+    wing:{name:'Second Star',pck:202428,file:'wing-ebe89f7e.pck'},
+    escape:{name:'Latchkey',pck:197060,file:'escape-1335581a.pck'},
+    tumble:{name:'Tumbleglass',pck:210544,file:'tumble-ae5ea78a.pck'}
   };
   /* Card text, tags and order. Tags: puzzle · action · 3d · build · creative. */
   /* Games whose layout works on a wide screen (all 18 checked 2026-12-09: each pack rendered at 1600×900 on its title and in play — the kit lays out sideways). A game not listed always uses the phone shape. */
@@ -55,9 +57,11 @@
     dive:{tag:'',line:'Dig deep, haul treasure, surface before your air runs out.',how:'Touch'},
     paddle:{tag:'',line:'Tap to the beat. Keep the riverboat singing.',how:'Touch'},
     sherwood:{tag:'',line:'Draw, aim, let fly. Beat the wind and the Sheriff\'s men.',how:'Touch'},
-    wing:{tag:'',line:'Hold to dive, let go to soar. Fly to the second star.',how:'Touch'}
+    wing:{tag:'',line:'Hold to dive, let go to soar. Fly to the second star.',how:'Touch'},
+    escape:{tag:'',line:'A locked room, a story, and the way out.',how:'Touch'},
+    tumble:{tag:'',line:'Turn the room. Down follows you.',how:'Touch'}
   };
-  var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art','case','dive','paddle','sherwood','wing'];
+  var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art','case','dive','paddle','sherwood','wing','escape','tumble'];
   var TAGS={all:'All',puzzle:'Puzzle',action:'Action','3d':'3D',build:'Build',creative:'Creative'};
   var WASM=39514754, BASE='assets/play/godot';
   function $(id){ return document.getElementById(id); }
