@@ -4,32 +4,32 @@
    play_sync (Website Studio) rewrites GAMES entries (name, pck, file) when the Arcade ships a new pack — keep that shape. */
 (function(){
   var GAMES={
-    starfall:{name:'Starfall Tetris',pck:2318960,file:'starfall-ac277782.pck'},
-    bloom:{name:'Hex Bloom',pck:338668,file:'bloom-13a42dc8.pck'},
-    hex:{name:'Hex Dodge',pck:209476,file:'hex-7969decd.pck'},
-    tessera:{name:'Tessera',pck:231104,file:'tessera-ce04ed50.pck'},
-    marble:{name:'Marble Roll',pck:254116,file:'marble-a143b768.pck'},
-    art:{name:'Art Toy',pck:308220,file:'art-8ec46e37.pck'}
+    starfall:{name:'Starfall Tetris',pck:2318960,file:'starfall-fb67f878.pck'},
+    bloom:{name:'Hex Bloom',pck:338668,file:'bloom-0093e374.pck'},
+    hex:{name:'Hex Dodge',pck:209476,file:'hex-a88f68b6.pck'},
+    tessera:{name:'Tessera',pck:231104,file:'tessera-80c5fa3d.pck'},
+    marble:{name:'Marble Roll',pck:254116,file:'marble-13571205.pck'},
+    art:{name:'Art Toy',pck:308220,file:'art-ab796505.pck'}
 ,
-    arena:{name:'Arena Shooter',pck:206000,file:'arena-272aecf8.pck'},
-    arrows:{name:'Arrow Escape',pck:219532,file:'arrows-4ce2f1fc.pck'},
-    decant:{name:'Decant',pck:216076,file:'decant-41aec5d0.pck'},
-    facet:{name:'Facet',pck:233132,file:'facet-113d7e99.pck'},
-    hold:{name:'Holdfast',pck:214872,file:'hold-8a0a4394.pck'},
-    kick:{name:'Kickoff',pck:214664,file:'kick-8cc22bca.pck'},
-    stride:{name:'Longstride',pck:215660,file:'stride-15018365.pck'},
-    mill:{name:'Millstead',pck:212052,file:'mill-c0724fcc.pck'},
-    pidi:{name:'Pidima',pck:304908,file:'pidi-799a6049.pck'},
-    race:{name:'Driftline',pck:414580,file:'race-5578f0e2.pck'},
-    triad:{name:'Triad',pck:223736,file:'triad-97cea291.pck'},
-    twofold:{name:'Twofold',pck:224240,file:'twofold-4a2f155a.pck'},
-    case:{name:'Gaslight',pck:199176,file:'case-c3d23cf6.pck'},
-    dive:{name:'Fathom',pck:195580,file:'dive-8a17d740.pck'},
-    paddle:{name:'Paddlewheel',pck:204688,file:'paddle-930fe146.pck'},
-    sherwood:{name:'Sherwood',pck:188764,file:'sherwood-1bc09f9f.pck'},
-    wing:{name:'Second Star',pck:202428,file:'wing-98dff4b8.pck'},
-    escape:{name:'Latchkey',pck:197060,file:'escape-3abd8d41.pck'},
-    tumble:{name:'Tumbleglass',pck:211248,file:'tumble-edda0eb8.pck'}
+    arena:{name:'Arena Shooter',pck:206000,file:'arena-b0a7e075.pck'},
+    arrows:{name:'Arrow Escape',pck:219532,file:'arrows-af79e5b2.pck'},
+    decant:{name:'Decant',pck:216076,file:'decant-25231f47.pck'},
+    facet:{name:'Facet',pck:233132,file:'facet-5f2f4c1a.pck'},
+    hold:{name:'Holdfast',pck:214872,file:'hold-7658403d.pck'},
+    kick:{name:'Kickoff',pck:214664,file:'kick-463cfb1b.pck'},
+    stride:{name:'Longstride',pck:215660,file:'stride-2fe1c2ae.pck'},
+    mill:{name:'Millstead',pck:212052,file:'mill-4f6a4542.pck'},
+    pidi:{name:'Pidima',pck:304908,file:'pidi-cae9a0cb.pck'},
+    race:{name:'Driftline',pck:427284,file:'race-377a5f3c.pck'},
+    triad:{name:'Triad',pck:223736,file:'triad-b49975e7.pck'},
+    twofold:{name:'Twofold',pck:224240,file:'twofold-d54ad88e.pck'},
+    case:{name:'Gaslight',pck:199176,file:'case-fce98fea.pck'},
+    dive:{name:'Fathom',pck:195580,file:'dive-0edb65cb.pck'},
+    paddle:{name:'Paddlewheel',pck:204688,file:'paddle-14ef2145.pck'},
+    sherwood:{name:'Sherwood',pck:188764,file:'sherwood-763e535e.pck'},
+    wing:{name:'Second Star',pck:202428,file:'wing-1ba1b8e3.pck'},
+    escape:{name:'Latchkey',pck:197060,file:'escape-7d5b1e22.pck'},
+    tumble:{name:'Tumbleglass',pck:211248,file:'tumble-5e052165.pck'}
   };
   /* Card text, tags and order. Tags: puzzle · action · 3d · build · creative. */
   /* Games whose layout works on a wide screen (all 18 checked 2026-12-09: each pack rendered at 1600×900 on its title and in play — the kit lays out sideways). A game not listed always uses the phone shape. */
