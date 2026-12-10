@@ -22,7 +22,12 @@
     pidi:{name:'Pidima',pck:276780,file:'pidi-ae9da521.pck'},
     race:{name:'Driftline',pck:371960,file:'race-fa32ead6.pck'},
     triad:{name:'Triad',pck:191736,file:'triad-b8dd1581.pck'},
-    twofold:{name:'Twofold',pck:192816,file:'twofold-495e031f.pck'}
+    twofold:{name:'Twofold',pck:192816,file:'twofold-495e031f.pck'},
+    case:{name:'Gaslight',pck:199176,file:'case-762f6121.pck'},
+    dive:{name:'Fathom',pck:195580,file:'dive-cfd8374c.pck'},
+    paddle:{name:'Paddlewheel',pck:204688,file:'paddle-6e87fc64.pck'},
+    sherwood:{name:'Sherwood',pck:188764,file:'sherwood-fe1c9d66.pck'},
+    wing:{name:'Second Star',pck:202428,file:'wing-ebe89f7e.pck'}
   };
   /* Card text, tags and order. Tags: puzzle · action · 3d · build · creative. */
   /* Games whose layout works on a wide screen (all 18 checked 2026-12-09: each pack rendered at 1600×900 on its title and in play — the kit lays out sideways). A game not listed always uses the phone shape. */
@@ -45,9 +50,14 @@
     arena:{tag:'3d',line:'First-person waves that land on the beat; three arenas.',how:'Drag to look · tap to fire · WASD, Space'},
     race:{tag:'3d',line:'Driftline: anti-grav racing. Hold a turn to drift, let go to boost.',how:'Touch · keys: ← →, Space'},
     hold:{tag:'build',line:'Holdfast: build towers on the path and hold the gate through the waves.',how:'Tap · keys: 1–4, Enter'},
-    mill:{tag:'build',line:'Millstead: grow a town from one lemon stand. A quiet tycoon.',how:'Tap · keys: ↑ ↓, Enter, → buy, C cart'}
+    mill:{tag:'build',line:'Millstead: grow a town from one lemon stand. A quiet tycoon.',how:'Tap · keys: ↑ ↓, Enter, → buy, C cart'},
+    case:{tag:'',line:'A quiet study, a locked case, and only logic to open it.',how:'Touch'},
+    dive:{tag:'',line:'Dig deep, haul treasure, surface before your air runs out.',how:'Touch'},
+    paddle:{tag:'',line:'Tap to the beat. Keep the riverboat singing.',how:'Touch'},
+    sherwood:{tag:'',line:'Draw, aim, let fly. Beat the wind and the Sheriff\'s men.',how:'Touch'},
+    wing:{tag:'',line:'Hold to dive, let go to soar. Fly to the second star.',how:'Touch'}
   };
-  var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art'];
+  var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art','case','dive','paddle','sherwood','wing'];
   var TAGS={all:'All',puzzle:'Puzzle',action:'Action','3d':'3D',build:'Build',creative:'Creative'};
   var WASM=39514754, BASE='assets/play/godot';
   function $(id){ return document.getElementById(id); }
