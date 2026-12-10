@@ -31,7 +31,7 @@ Contact: scott@scottchristensen.dev
 - App Ladder: Small utilities built for Linux, Windows and Android — Pulse (server health light), Drop (file send with revocable per-device tokens), Tally (shared lists on one shared sync service), Bell (push notifications without Google, in progress). Built with Claude under my direction.
 - Iris: Android companion app (Capacitor) for my home server — voice notes, photos, GPS trip logging with mileage CSV export, and phone screen recording — connected over HTTPS on a private network. Built with Claude under my direction.
 
-- [Arcade](https://scottchristensen.dev/play.html): 18 of my 19 Godot games playable in the browser (one shared engine, one small pack per game); each also ships as an Android app. Site copies update automatically when a game ships a new version.
+- [Arcade](https://scottchristensen.dev/play.html): 23 of my 24 Godot games playable in the browser (one shared engine, one small pack per game); each also ships as an Android app. Site copies update automatically when a game ships a new version.
 
 ## Certifications
 - CompTIA A+ (220-1201 / 220-1202) — in progress
@@ -61,13 +61,13 @@ Contact: scott@scottchristensen.dev
 - [When zero isn't zero](https://scottchristensen.dev/case-when-zero-isn-t-zero.html): False high-risk alerts came from failed price reads counted as zero. A retry, a last-good-value guard and 12 new tests.
 - [“Works on my machine”](https://scottchristensen.dev/case-works-on-my-machine.html): A web networking lab note: why a dashboard worked on the server but failed from a phone, and the fix.
 - [Zero results, no error](https://scottchristensen.dev/case-zero-results-no-error.html): A scanner showed zero results with no error on a live phone test. A duplicated function name; 81 results after the fix.
-- [Arcade](https://scottchristensen.dev/play.html): Play 18 games from my Arcade in the browser — puzzles, runners, a first-person arena, anti-grav racing, tower defence and a painting toy.
+- [Arcade](https://scottchristensen.dev/play.html): Play 23 games from my Arcade in the browser — puzzles, runners, a first-person arena, anti-grav racing, tower defence and a painting toy.
 - [Contact](https://scottchristensen.dev/contact.html): Contact Scott Christensen by email at scott@scottchristensen.dev.
 - [Home](https://scottchristensen.dev/): Scott Christensen: computer and machine repair technician since 2010, now building and operating AI-driven software — applications, automation and a multi-model AI lab on a self-managed Linux server. CompTIA A+ in progress.
 - [Projects](https://scottchristensen.dev/projects.html): Projects by Scott Christensen: Hermes and the apps built on it (Iris, Lynceus, Epochron, Atlas, Omnibus, HIL + Tabula, App Ladder, Career Command, Night Shift), the AI Lab, ProReady with a CompTIA A+ course, a home server and a personal automated trading system.
 
 - [Hermes](https://scottchristensen.dev/case-hermes.html): Hermes: Scott Christensen's self-hosted platform — 57 studios in seven groups, a priority job queue, unattended overnight builds, a phone companion and strict guard rails, on his own Linux server.
-- [Arcade](https://scottchristensen.dev/case-arcade.html): How Scott Christensen's Arcade is built: 18 Godot games on one shared kit, playable in the browser full screen on desktop and phone, with real gameplay clips of each.
+- [Arcade](https://scottchristensen.dev/case-arcade.html): How Scott Christensen's Arcade is built: 23 Godot games on one shared kit, playable in the browser full screen on desktop and phone, with real gameplay clips of each.
 - [Barad-dûr](https://scottchristensen.dev/case-barad-dur.html): Barad-dûr: an assistant layer over Scott Christensen's Hermes, AI Lab and Iris that plans with existing tools, acts only with proof, earns trust step by step and keeps an undo for every action. In progress.
 - [Kairos](https://scottchristensen.dev/case-kairos.html): Kairos: the priority job queue on Scott Christensen's Hermes server — shadow mode first, a heat guard that pauses heavy jobs, and lanes for builds, renders and tests.
 - [Agora](https://scottchristensen.dev/case-agora.html): Agora: Scott Christensen's Android and Linux app hub for his self-hosted apps — a Top 5 on open, browser-style tabs, a combined remote terminal and screen, and a home-screen widget.
