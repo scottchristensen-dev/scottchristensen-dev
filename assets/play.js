@@ -7,7 +7,7 @@
   coi();
   var GAMES={
     starfall:{name:'Starfall Tetris',pck:2319664,file:'starfall-652ce5a6.pck'},
-    bloom:{name:'Hex Bloom',pck:340844,file:'bloom-4bacedc4.pck'},
+    bloom:{name:'Hex Bloom',pck:344188,file:'bloom-00cca3d7.pck'},
     hex:{name:'Hex Dodge',pck:210180,file:'hex-b5ed18f9.pck'},
     tessera:{name:'Tessera',pck:231808,file:'tessera-0cb39f61.pck'},
     marble:{name:'Marble Roll',pck:255108,file:'marble-02322023.pck'},
