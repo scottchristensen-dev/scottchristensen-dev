@@ -3,6 +3,8 @@
    downloaded once and then cached) + one small pack per game. Nothing downloads until a game is opened.
    play_sync (Website Studio) rewrites GAMES entries (name, pck, file) when the Arcade ships a new pack — keep that shape. */
 (function(){
+  var WASM_ST=39514754, WASM_MT=38820072;
+  coi();
   var GAMES={
     starfall:{name:'Starfall Tetris',pck:2319664,file:'starfall-d4fe5d23.pck'},
     bloom:{name:'Hex Bloom',pck:340844,file:'bloom-fbf795f1.pck'},
@@ -63,7 +65,11 @@
   };
   var ORDER=['starfall','bloom','twofold','triad','facet','tessera','decant','arrows','hex','pidi','stride','kick','marble','race','arena','hold','mill','art','case','dive','paddle','sherwood','wing','escape','tumble'];
   var TAGS={all:'All',puzzle:'Puzzle',action:'Action','3d':'3D',build:'Build',creative:'Creative'};
-  var WASM=39514754, BASE='assets/play/godot';
+  /* 2026-12-10 smooth audio: the threaded engine (assets/play-mt) mixes sound on its own thread, so a heavy frame
+     can't starve the music. It needs a cross-origin-isolated page (coi-sw.js adds the headers). Not isolated → the
+     old no-threads engine, exactly as before. */
+  var MT=!!(window.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined');
+  var WASM=MT?WASM_MT:WASM_ST, BASE=MT?'assets/play-mt/godot':'assets/play/godot';
   function $(id){ return document.getElementById(id); }
   function q(){ return new URLSearchParams(location.search); }
   function pack(id,g){ return 'assets/play/packs/'+(g.file||id+'.pck'); }
@@ -91,7 +97,13 @@
     var msg=$('pl-msg'), bar=$('pl-prog'), load=$('pl-load');
     function fail(t){ msg.textContent=t; bar.hidden=true; load.classList.add('err');
       try{ parent.postMessage({arcade:'failed',id:id},location.origin); }catch(e){} }
+    if(typeof Engine!=='undefined') go();
+    else { var es=document.createElement('script'); es.src=BASE+'.js'; es.onload=go;
+      es.onerror=function(){ fail('The game engine did not load. Check your connection and reload.'); };
+      document.head.appendChild(es); }
+    function go(){
     if(typeof Engine==='undefined'){ fail('The game engine did not load. Check your connection and reload.'); return; }
+    try{ parent.postMessage({arcade:'engine',mt:MT},location.origin); }catch(e){}
     if(!Engine.isWebGLAvailable()){ fail('3D graphics (WebGL) are switched off in this browser, so the game cannot start. '+glHelp()+' The games also run on any recent phone.'); return; }
     var cv=$('canvas'), box=cv.parentNode, started=false, wide=q().get('wide')==='1';
     function fit(){ // Phone: a 9:16 column as tall as the screen. Wide (games that lay out sideways): the whole space.
@@ -119,6 +131,7 @@
     }}).then(function(){ started=true; load.hidden=true; stage.classList.add('on'); cv.focus();
       try{ parent.postMessage({arcade:'started',id:id},location.origin); }catch(e){}
     }, function(e){ fail('The game could not start: '+((e&&e.message)||e)+'. Tap ✕ and try again.'); });
+    }
   }
 
   /* ---------- the Arcade page (play.html) ---------- */
@@ -208,6 +221,16 @@
       hint.textContent=e.data.arcade==='started'?'Running · ✕ or Shift+Esc brings you back':'Could not start · ✕ or ▸ for another game';
       if(e.data.arcade==='started'){ tellLayout(); keys(); } });
     var m=/#g=(\w+)/.exec(location.hash); if(m&&GAMES[m[1]]) open(m[1],false);
+  }
+
+  /* Register the smooth-audio worker; on the very first visit, reload play.html once so the worker can isolate it. */
+  function coi(){
+    if(window.crossOriginIsolated||!('serviceWorker' in navigator)||!window.isSecureContext||window.top!==window) return;
+    if(!/\/play(\.html)?$/.test(location.pathname)) return;
+    navigator.serviceWorker.register('coi-sw.js').then(function(){
+      return navigator.serviceWorker.ready; }).then(function(){
+      var k='arcade-coi-reload'; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){ return; }
+      location.reload(); }).catch(function(){});
   }
   function init(){ player(); arcade(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
