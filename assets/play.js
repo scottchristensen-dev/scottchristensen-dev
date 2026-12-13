@@ -4,6 +4,13 @@
    play_sync (Website Studio) rewrites GAMES entries (name, pck, file) when the Arcade ships a new pack — keep that shape. */
 (function(){
   var WASM_ST=39514754, WASM_MT=38820072;
+  /* 2026-12-12 iPhone lag: every Apple browser (all iOS/iPadOS browsers are WebKit, plus Mac Safari) gets the
+     no-threads engine — Godot's own docs: threaded web exports always had problems on macOS/iOS.
+     ?engine=st|mt on play.html forces one engine (testing); ?perf=1 shows fps / engine / sharpness in the game. */
+  var UA=navigator.userAgent;
+  var APPLE=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)||
+    (/AppleWebKit/.test(UA)&&!/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(UA));
+  var FORCE=new URLSearchParams(location.search).get('engine');
   coi();
   var GAMES={
     starfall:{name:'Starfall Tetris',pck:2319664,file:'starfall-b22c3da9.pck'},
@@ -68,7 +75,8 @@
   /* 2026-12-10 smooth audio: the threaded engine (assets/play-mt) mixes sound on its own thread, so a heavy frame
      can't starve the music. It needs a cross-origin-isolated page (coi-sw.js adds the headers). Not isolated → the
      old no-threads engine, exactly as before. */
-  var MT=!!(window.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined');
+  var CAN_MT=!!(window.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined');
+  var MT=FORCE==='mt'?CAN_MT:FORCE==='st'?false:(CAN_MT&&!APPLE);
   var WASM=MT?WASM_MT:WASM_ST, BASE=MT?'assets/play-mt/godot':'assets/play/godot';
   function $(id){ return document.getElementById(id); }
   function q(){ return new URLSearchParams(location.search); }
@@ -106,15 +114,49 @@
     try{ parent.postMessage({arcade:'engine',mt:MT},location.origin); }catch(e){}
     if(!Engine.isWebGLAvailable()){ fail('3D graphics (WebGL) are switched off in this browser, so the game cannot start. '+glHelp()+' The games also run on any recent phone.'); return; }
     var cv=$('canvas'), box=cv.parentNode, started=false, wide=q().get('wide')==='1';
+    /* 2026-12-12 phones: no pinch / double-tap zoom, no long-press menu inside the game frame */
+    ['gesturestart','gesturechange'].forEach(function(t){ document.addEventListener(t,function(e){ e.preventDefault(); },{passive:false}); });
+    document.addEventListener('dblclick',function(e){ e.preventDefault(); });
+    document.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+    /* 2026-12-12 sharpness: a pixel budget (phones draw far fewer pixels than DPR 2 asks for), then an automatic
+       step down if the game keeps missing frames. Games use stretch canvas_items, so only sharpness changes — never
+       the layout. The step is remembered per game on this device. */
+    var COARSE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches), CAP=COARSE?1.1e6:3.7e6;
+    var RK='arcade-rs-'+id, scale=1, rnow=1, atFloor=false;
+    try{ scale=Math.min(1,Math.max(0.3,parseFloat(localStorage.getItem(RK))||1)); }catch(e){}
     function fit(){ // Phone: a 9:16 column as tall as the screen. Wide (games that lay out sideways): the whole space.
       var w=box.clientWidth, h=box.clientHeight, cw=wide?w:Math.floor(Math.min(w, h*9/16));
       if(cw<1||h<1) return;
       cv.style.width=cw+'px'; cv.style.height=h+'px';
       // the engine runs with canvasResizePolicy 0 and follows the canvas buffer size, so resizing it here
       // (window resize, full screen, Phone/Wide switch) re-lays the game out live — no reload
-      var r=Math.min(window.devicePixelRatio||1,2), bw=Math.round(cw*r), bh=Math.round(h*r);
+      var dpr=Math.min(window.devicePixelRatio||1,2), capR=Math.min(dpr,Math.sqrt(CAP/(cw*h))), floor=Math.min(1,capR);
+      var r=Math.max(floor,capR*scale); atFloor=r<=floor+0.001; rnow=r;
+      var bw=Math.round(cw*r), bh=Math.round(h*r);
       if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; } }
-    fit(); window.addEventListener('resize',fit);
+    var fitT=0; function refit(){ fit(); clearTimeout(fitT); fitT=setTimeout(fit,300); } // iOS reports the new size late
+    fit(); window.addEventListener('resize',refit); window.addEventListener('orientationchange',refit);
+    if(window.visualViewport) visualViewport.addEventListener('resize',refit);
+    if(window.ResizeObserver) new ResizeObserver(function(){ fit(); }).observe(box);
+    /* Frame watch. Lag = more than 1 frame in 5 taking over 1.6× the device's normal frame time, two 2-second
+       windows running. A steady 30 fps (iPhone Low Power Mode) is a cap, not lag, and never lowers anything. */
+    var perf=q().get('perf')==='1', hud=null, fpsN=0, fpsT=0, fps=0;
+    if(perf){ hud=document.createElement('div'); hud.className='pl-perf'; box.appendChild(hud); }
+    function lower(){ if(atFloor) return; scale=Math.max(0.3,scale*0.85);
+      try{ localStorage.setItem(RK,String(scale)); }catch(e){} fit(); }
+    function watch(){
+      var last=0, best=1e9, n=0, slow=0, t0=0, bad=0, skip=performance.now()+3000;
+      function tick(t){
+        if(document.hidden){ last=0; t0=0; requestAnimationFrame(tick); return; }
+        if(last){ var d=t-last; if(d>4&&d<best) best=d; if(d<250&&t>skip){ n++; if(d>best*1.6) slow++; } fpsN++; }
+        last=t; if(!t0) t0=t; if(!fpsT) fpsT=t;
+        if(t-fpsT>=500){ fps=Math.round(fpsN*1000/(t-fpsT)); fpsN=0; fpsT=t;
+          if(hud) hud.textContent=fps+' fps · '+(MT?'MT':'ST')+' engine · '+cv.width+'×'+cv.height+' @'+rnow.toFixed(2)+'x'+(atFloor?' (lowest)':''); }
+        if(t-t0>=2000){ if(n>20&&slow/n>0.2){ bad++; if(bad>=2){ lower(); bad=0; skip=t+1500; } } else bad=0; n=0; slow=0; t0=t; }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
     window.addEventListener('message',function(e){ if(e.origin!==location.origin||!e.data||e.data.arcade!=='layout') return;
       wide=!!e.data.wide; fit(); if(started) cv.focus(); });
     var sizes={}; sizes[BASE+'.wasm']=WASM; sizes[pack(id,g)]=g.pck;
@@ -128,7 +170,7 @@
     // 2026-12-09: Shift+Esc leaves the game (plain Esc stays the game's own pause / back)
     if(parent!==window) document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&e.shiftKey){ e.preventDefault();
       try{ parent.postMessage({arcade:'close'},location.origin); }catch(x){} } },true);
-    }}).then(function(){ started=true; load.hidden=true; stage.classList.add('on'); cv.focus();
+    }}).then(function(){ started=true; load.hidden=true; stage.classList.add('on'); cv.focus(); watch();
       try{ parent.postMessage({arcade:'started',id:id},location.origin); }catch(e){}
     }, function(e){ fail('The game could not start: '+((e&&e.message)||e)+'. Tap ✕ and try again.'); });
     }
@@ -188,14 +230,16 @@
       var g=GAMES[id]; if(!g) return;
       if(cur===''){ scrollY=window.scrollY; }
       cur=id; title.textContent=g.name; hint.textContent='Loading…';
-      frame.src='play-game.html?g='+encodeURIComponent(id)+'&embed=1'+(wideNow()?'&wide=1':''); syncUI();
+      var pq=q(), extra=(pq.get('perf')==='1'?'&perf=1':'')+(/^(st|mt)$/.test(pq.get('engine')||'')?'&engine='+pq.get('engine'):'');
+      frame.src='play-game.html?g='+encodeURIComponent(id)+'&embed=1'+(wideNow()?'&wide=1':'')+extra; syncUI();
+      if(ov.hidden){ document.body.style.top=(-scrollY)+'px'; }
       ov.hidden=false; document.body.classList.add('ar-open'); keys();
       if(push!==false){ try{ history.pushState({g:id},'','#g='+id); }catch(e){} }
     }
     function close(pop){
       if(cur===''){ return; }
       if(isFS()){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){} }
-      frame.src='about:blank'; ov.hidden=true; document.body.classList.remove('ar-open');
+      frame.src='about:blank'; ov.hidden=true; document.body.classList.remove('ar-open'); document.body.style.top='';
       var was=cur; cur='';
       window.scrollTo(0,scrollY);
       var c=grid.querySelector('[data-play="'+was+'"]'); if(c) c.focus({preventScroll:true});
@@ -225,7 +269,11 @@
 
   /* Register the smooth-audio worker; on the very first visit, reload play.html once so the worker can isolate it. */
   function coi(){
-    if(window.crossOriginIsolated||!('serviceWorker' in navigator)||!window.isSecureContext||window.top!==window) return;
+    if(!('serviceWorker' in navigator)||window.top!==window) return;
+    if(APPLE&&FORCE!=='mt'){ try{ navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){
+      var w=r.active||r.waiting||r.installing; if(w&&/coi-sw\.js/.test(w.scriptURL)) r.unregister(); }); }).catch(function(){}); }catch(e){}
+      return; }
+    if(window.crossOriginIsolated||!window.isSecureContext) return;
     if(!/\/play(\.html)?$/.test(location.pathname)) return;
     navigator.serviceWorker.register('coi-sw.js').then(function(){
       return navigator.serviceWorker.ready; }).then(function(){
