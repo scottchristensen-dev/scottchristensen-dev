@@ -22,3 +22,11 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.08;margin:.6em 0 .3em}h2{font-si
 .band{background:var(--card);border-block:1px solid var(--line);margin:40px calc(50% - 50vw) 0;padding:28px calc(50vw - 50%)}
 
 .vid{max-width:340px;margin:8px 0}.vid video{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#0d1520;display:block}
+
+/* read-along */
+ol.beats{padding-left:1.3em}ol.beats li{margin:.5em 0}ol.beats b{color:var(--ember)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.ask li{margin:.35em 0}
+@media print{header,footer,.noprint{display:none}body{font-size:12.5pt;line-height:1.45;background:#fff;color:#111}
+.w{padding:0 4mm;max-width:none}h1{font-size:22pt;margin:0 0 .2em}h2{font-size:14pt;margin:.8em 0 .2em}
+.card,.note{border:1px solid #bbb;background:#fff;padding:8px 10px}a{color:#111;text-decoration:none}@page{margin:12mm}}
