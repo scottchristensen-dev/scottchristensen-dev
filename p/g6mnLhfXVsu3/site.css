@@ -20,3 +20,5 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.08;margin:.6em 0 .3em}h2{font-si
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 .steps .card::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ember);color:var(--bg);font-weight:800;margin-bottom:8px}
 .band{background:var(--card);border-block:1px solid var(--line);margin:40px calc(50% - 50vw) 0;padding:28px calc(50vw - 50%)}
+
+.vid{max-width:340px;margin:8px 0}.vid video{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#0d1520;display:block}
