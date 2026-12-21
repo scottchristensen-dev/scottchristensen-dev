@@ -20,7 +20,7 @@
     marble:{name:'Marble Roll',pck:255108,file:'marble-95bfb224.pck'},
     art:{name:'Art Toy',pck:308924,file:'art-a0716c7b.pck'}
 ,
-    arena:{name:'Arena Shooter',pck:206720,file:'arena-b5ef0619.pck'},
+    arena:{name:'Arena Shooter',pck:283908,file:'arena-d700623f.pck'},
     arrows:{name:'Arrow Escape',pck:220236,file:'arrows-3fffeb2a.pck'},
     decant:{name:'Decant',pck:216780,file:'decant-9aca8d5a.pck'},
     facet:{name:'Facet',pck:284068,file:'facet-30c63d1d.pck'},
