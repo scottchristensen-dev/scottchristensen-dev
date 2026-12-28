@@ -27,7 +27,7 @@
     hold:{name:'Holdfast',pck:215576,file:'hold-d45bd7dd.pck'},
     kick:{name:'Kickoff',pck:215368,file:'kick-45255198.pck'},
     stride:{name:'Longstride',pck:216364,file:'stride-7d111bec.pck'},
-    mill:{name:'Millstead',pck:267352,file:'mill-14fc7da6.pck'},
+    mill:{name:'Millstead',pck:267928,file:'mill-6c1f5146.pck'},
     pidi:{name:'Pidima',pck:305612,file:'pidi-be3b021a.pck'},
     race:{name:'Driftline',pck:527352,file:'race-fc25a580.pck'},
     triad:{name:'Triad',pck:224440,file:'triad-e2af0194.pck'},
