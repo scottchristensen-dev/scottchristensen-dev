@@ -45,6 +45,7 @@ Contact: scott@scottchristensen.dev
 - [Atlas](https://scottchristensen.dev/case-atlas.html): Atlas: a cross-platform disk-usage map and file manager with a treemap, a careful duplicate finder and Trash-first deletes.
 - [Career Command](https://scottchristensen.dev/case-career-command.html): Career Command: a job-search hub with one master record that builds tailored résumés and cover letters, an application pipeline and a truth check on job links.
 - [Why my service couldn't see “localhost” inside Docker](https://scottchristensen.dev/case-docker-and-localhost.html): A Docker lab note: why a localhost check always failed inside a container, and the fix.
+- [Aion](https://scottchristensen.dev/case-aion.html): Aion: an Android clock and camera app with a 1960s space look, large buttons, one alarm system shared with my calendar, and voice commands that stay on the phone.
 - [Epochron](https://scottchristensen.dev/case-epochron.html): Epochron: an Android calendar with labels, sky events, weather and tides, built privacy-first with a release checklist.
 - [HIL + Tabula Friends Edition](https://scottchristensen.dev/case-hil-tabula-friends-edition.html): HIL + Tabula Friends Edition: offline desktop apps with Windows and Linux installers, tested in a VM before release.
 - [Iris](https://scottchristensen.dev/case-iris.html): Iris: an Android companion app for my home server — voice notes, photos, GPS trips and screen recording, with receipts so nothing is lost.
