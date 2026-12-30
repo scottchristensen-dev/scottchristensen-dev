@@ -131,3 +131,5 @@ dialog.zoom-view .zoom-nav[hidden]{display:none}
 /* 2026-12-30 walk-through: menu and GitHub sit together sensibly; the large view hides the page behind its caption */
 @media (min-width:40.01rem){.nav nav{flex:1 1 auto}.nav .social{margin-right:.4rem}}
 dialog.zoom-view::backdrop{background:#0d1520fa}
+/* 2026-12-30: clip button inside a gallery gets the same thumb-size round button */
+.gal-frame .lp{position:absolute;right:.6rem;top:.6rem;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #e8dfc880;background:#0d1520d9;color:#e8dfc8;font-size:1.1rem;cursor:pointer}
