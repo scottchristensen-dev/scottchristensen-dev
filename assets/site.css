@@ -127,3 +127,7 @@ dialog.zoom-view .zoom-nav[hidden]{display:none}
 .steps{padding-left:1.4rem}.steps li{margin:.55rem 0}
 @media (min-width:62rem){.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.8rem;align-items:center}.split .reel{margin-top:0}}
 @media (max-width:40rem){.tagline{font-size:1.2rem}.facts{grid-template-columns:1fr 1fr}.facts strong{font-size:1.35rem}}
+
+/* 2026-12-30 walk-through: menu and GitHub sit together sensibly; the large view hides the page behind its caption */
+@media (min-width:40.01rem){.nav nav{flex:1 1 auto}.nav .social{margin-right:.4rem}}
+dialog.zoom-view::backdrop{background:#0d1520fa}
