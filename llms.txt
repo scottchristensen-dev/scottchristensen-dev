@@ -31,7 +31,7 @@ Contact: scott@scottchristensen.dev
 - App Ladder: Small utilities built for Linux, Windows and Android — Pulse (server health light), Drop (file send with revocable per-device tokens), Tally (shared lists on one shared sync service), Bell (push notifications without Google, in progress). Built with Claude under my direction.
 - Iris: Android companion app (Capacitor) for my home server — voice notes, photos, GPS trip logging with mileage CSV export, and phone screen recording — connected over HTTPS on a private network. Built with Claude under my direction.
 
-- [Arcade](https://scottchristensen.dev/play.html): 25 of my 26 Godot games playable in the browser (one shared engine, one small pack per game); each also ships as an Android app. Site copies update automatically when a game ships a new version.
+- [Arcade](https://scottchristensen.dev/play.html): 25 of my Godot games playable in the browser (one shared engine, one small pack per game); each also ships as an Android app. Site copies update automatically when a game ships a new version.
 
 ## Certifications
 - CompTIA A+ (220-1201 / 220-1202) — in progress
@@ -71,5 +71,10 @@ Contact: scott@scottchristensen.dev
 - [Barad-dûr](https://scottchristensen.dev/case-barad-dur.html): Barad-dûr: an assistant layer over Scott Christensen's Hermes, AI Lab and Iris that plans with existing tools, acts only with proof, earns trust step by step and keeps an undo for every action. In progress.
 - [Kairos](https://scottchristensen.dev/case-kairos.html): Kairos: the priority job queue on Scott Christensen's Hermes server — shadow mode first, a heat guard that pauses heavy jobs, and lanes for builds, renders and tests.
 - [Agora](https://scottchristensen.dev/case-agora.html): Agora: Scott Christensen's Android and Linux app hub for his self-hosted apps — a Top 5 on open, browser-style tabs, a combined remote terminal and screen, and a home-screen widget.
+- [Hearth Checkbook](https://scottchristensen.dev/case-hearth-checkbook.html): Hearth Checkbook: an offline Windows checkbook that works like early-2000s bookkeeping software, opens old Quicken files, and has an AI helper that cannot invent a number.
+- [The media apps](https://scottchristensen.dev/case-hearth-media.html): Easy Media Maker, Hearth Gallery and Library Hearth: Windows media apps with a familiar look, tested on real old project files and a real library.
+- [ClearFix](https://scottchristensen.dev/case-clearfix.html): ClearFix: a PC repair kit that boots from a USB stick or runs in Windows, Linux and Android, explains problems in plain words and backs up before it changes anything.
+- [Backup and security](https://scottchristensen.dev/case-backup-and-security.html): How I back up and protect my home server: one encrypted backup twice a day, a restore test that has to pass, and new guards that watch before they act.
+- [Have it built](https://scottchristensen.dev/build.html): Have Scott Christensen build custom software: Windows, Linux, Android and web tools, AI helpers with rules, and automation for small businesses.
 
 Sitemap: https://scottchristensen.dev/sitemap.xml

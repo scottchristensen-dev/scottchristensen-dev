@@ -176,7 +176,7 @@
     "Android (Capacitor)"
    ],
    "highlights": [
-    "Directed 2,709 version-controlled changes since Jul 2026, each stage closed with a written handoff (403 so far) and backed by 199 automated test files.",
+    "Directed more than 7,200 version-controlled changes since Jul 2026, each stage closed with a written handoff (1,500 so far) and backed by more than 1,900 automated test files.",
     "Caught a scanner that silently showed zero results during a live phone test; traced it to a duplicated function name and confirmed 81 results after the fix.",
     "Reviewed 17 security-scan alerts, confirmed every one was harmless test data, and kept the check at full strength instead of weakening it.",
     "Handled a \"loads and nothing happens\" report: found the tool worked but gave no feedback, and added visible results and per-source counts.",
