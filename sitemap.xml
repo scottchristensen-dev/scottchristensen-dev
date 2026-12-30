@@ -3,6 +3,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://scottchristensen.dev/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/about.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://scottchristensen.dev/build.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/contact.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/play-game.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/play.html</loc><lastmod>2026-12-28</lastmod></url>
@@ -12,10 +13,14 @@
 <url><loc>https://scottchristensen.dev/case-app-ladder.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-arcade.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-atlas.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://scottchristensen.dev/case-backup-and-security.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-barad-dur.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-career-command.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://scottchristensen.dev/case-clearfix.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-docker-and-localhost.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-epochron.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://scottchristensen.dev/case-hearth-checkbook.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://scottchristensen.dev/case-hearth-media.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-hermes.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-hil-tabula-friends-edition.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://scottchristensen.dev/case-iris.html</loc><lastmod>2026-12-28</lastmod></url>
