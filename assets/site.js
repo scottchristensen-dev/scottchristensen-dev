@@ -113,8 +113,12 @@
     Array.prototype.forEach.call(document.querySelectorAll('video[data-loop]'),function(v){
       var b=document.createElement('button'); b.type='button'; b.className='lp';
       v.parentNode.insertBefore(b,v.nextSibling);
-      if(still){ v.removeAttribute('autoplay'); set(v,b,false); } else set(v,b,!v.paused||v.autoplay);
-      b.addEventListener('click',function(){ set(v,b,v.paused); });
+      var held=false;                                   /* 2026-12-30: play only on screen; a visitor's own pause sticks */
+      if(still){ v.removeAttribute('autoplay'); held=true; set(v,b,false); }
+      else if('IntersectionObserver' in window){ set(v,b,v.autoplay);
+        new IntersectionObserver(function(es){ var on=es[es.length-1].isIntersecting; if(!held) set(v,b,on); },{threshold:.25}).observe(v); }
+      else set(v,b,true);
+      b.addEventListener('click',function(){ held=!v.paused; set(v,b,v.paused); });
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
